@@ -59,8 +59,13 @@
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Customer *</label>
-                    <select name="customer_id" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs outline-none">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-medium text-slate-700">Customer *</label>
+                        <button type="button" onclick="document.getElementById('quickCustomerModal').classList.remove('hidden')" class="text-[11px] font-semibold text-amber-600 hover:text-amber-700">
+                            + Add Customer
+                        </button>
+                    </div>
+                    <select name="customer_id" id="quotation_customer_id" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs outline-none">
                         <option value="">-- Select Customer --</option>
                         @foreach($customers as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->mobile }})</option>
@@ -191,4 +196,94 @@
         </div>
     </form>
 </div>
+
+<!-- Quick Add Customer Modal -->
+<div id="quickCustomerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-lg max-w-md w-full p-5 space-y-4 shadow-xl border border-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="text-sm font-bold text-slate-900">Quick Add Customer</h3>
+            <button type="button" onclick="document.getElementById('quickCustomerModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+        </div>
+        <form id="quickCustomerForm" class="space-y-3 text-xs">
+            <div>
+                <label class="block font-medium text-slate-700 mb-1">Customer Name *</label>
+                <input type="text" id="qc_name" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded outline-none" placeholder="e.g. Rajesh Kumar">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block font-medium text-slate-700 mb-1">Mobile *</label>
+                    <input type="text" id="qc_mobile" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono outline-none" placeholder="9876543210">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-700 mb-1">Customer Type</label>
+                    <select id="qc_type" class="w-full px-2.5 py-1.5 border border-slate-300 rounded bg-white outline-none">
+                        <option value="retail">Retail</option>
+                        <option value="wholesale">Wholesale</option>
+                        <option value="corporate">Corporate</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block font-medium text-slate-700 mb-1">City</label>
+                <input type="text" id="qc_city" class="w-full px-2.5 py-1.5 border border-slate-300 rounded outline-none" placeholder="e.g. New Delhi">
+            </div>
+            <div>
+                <label class="block font-medium text-slate-700 mb-1">Address</label>
+                <input type="text" id="qc_address" class="w-full px-2.5 py-1.5 border border-slate-300 rounded outline-none" placeholder="Optional delivery address">
+            </div>
+            <div id="qc_error" class="hidden text-rose-600 text-[11px]"></div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="document.getElementById('quickCustomerModal').classList.add('hidden')" class="px-3 py-1.5 border border-slate-300 rounded">Cancel</button>
+                <button type="submit" id="qc_submit" class="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded">Save & Select</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('quickCustomerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('qc_submit');
+    const errBox = document.getElementById('qc_error');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    errBox.classList.add('hidden');
+
+    try {
+        const res = await fetch('{{ route('customers.store') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({
+                name: document.getElementById('qc_name').value,
+                mobile: document.getElementById('qc_mobile').value,
+                customer_type: document.getElementById('qc_type').value,
+                city: document.getElementById('qc_city').value,
+                address: document.getElementById('qc_address').value
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Failed to add customer');
+        }
+        const select = document.getElementById('quotation_customer_id');
+        const opt = document.createElement('option');
+        opt.value = data.customer.id;
+        opt.textContent = `${data.customer.name} (${data.customer.mobile})`;
+        opt.selected = true;
+        select.appendChild(opt);
+        document.getElementById('quickCustomerModal').classList.add('hidden');
+        this.reset();
+    } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save & Select';
+    }
+});
+</script>
 @endsection
