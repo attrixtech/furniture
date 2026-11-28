@@ -1,0 +1,407 @@
+# Project: WeBotApp Furniture Shop Manager
+
+Build a complete, lightweight Furniture Shop Management Software using Laravel, MySQL, Livewire and Tailwind CSS.
+
+The application is designed for Indian furniture retailers, furniture showrooms, wholesalers and small furniture manufacturers.
+
+## 1. UI/UX DESIGN
+
+Create a clean, compact and professional business management interface.
+
+Design requirements:
+- Light background, primarily white and light grey.
+- Small typography: 12–14px.
+- Compact tables and forms.
+- Minimal padding and spacing.
+- Simple left sidebar navigation.
+- Professional dashboard.
+- Responsive desktop, tablet and mobile layouts.
+- Avoid gradients, oversized cards, dark themes and unnecessary animations.
+- Use consistent buttons, dropdowns, badges and modal dialogs.
+
+## 2. DASHBOARD
+
+Display:
+- Total sales today.
+- Total sales this month.
+- Total outstanding payments.
+- Total customers.
+- Total products.
+- Low stock products.
+- Pending customer orders.
+- Pending deliveries.
+- Recent sales.
+- Recent orders.
+- Monthly sales chart.
+
+## 3. PRODUCT MANAGEMENT
+
+Allow users to create and manage furniture products.
+
+Product fields:
+- Product name.
+- SKU / Product code.
+- Category.
+- Brand.
+- Description.
+- Product photographs.
+- Purchase price.
+- Selling price.
+- MRP.
+- Available stock.
+- Minimum stock alert.
+- Barcode.
+- Status.
+
+Furniture-specific attributes:
+- Material: Wood, Teak, Sheesham, MDF, Plywood, Metal, Plastic.
+- Colour.
+- Length.
+- Width.
+- Height.
+- Weight.
+- Finish.
+- Upholstery type.
+- Warranty period.
+
+Support product variations such as:
+- Sofa: 3-seater, 2-seater, 1-seater.
+- Bed: Single, Queen, King.
+- Wardrobe: 2-door, 3-door, 4-door.
+- Tables: Different sizes and finishes.
+
+Each variation should have its own SKU, price and stock quantity.
+
+## 4. PRODUCT CATEGORIES
+
+Create default categories:
+- Sofa
+- Bed
+- Dining Table
+- Chair
+- Office Furniture
+- Wardrobe
+- Dressing Table
+- TV Unit
+- Bookshelf
+- Kitchen Furniture
+- Mattress
+- Office Desk
+- Custom Furniture
+- Other
+
+Allow users to add, edit and delete categories.
+
+## 5. INVENTORY MANAGEMENT
+
+- Current stock tracking.
+- Stock in and stock out.
+- Purchase stock receiving.
+- Sales stock deduction.
+- Manual stock adjustments.
+- Damaged furniture records.
+- Returned products.
+- Low-stock notifications.
+- Stock movement history.
+- Inventory valuation.
+- Export stock reports to Excel.
+
+Maintain a complete stock movement history.
+
+## 6. CUSTOMER MANAGEMENT
+
+Customer information:
+- Customer name.
+- Mobile number.
+- Email.
+- Address.
+- City.
+- State.
+- PIN code.
+- GSTIN (optional).
+- Customer type.
+- Notes.
+
+Features:
+- Customer search.
+- Customer purchase history.
+- Outstanding balance.
+- Customer ledger.
+- Total purchases.
+- Payment history.
+
+## 7. SUPPLIER MANAGEMENT
+
+- Supplier name.
+- Contact person.
+- Mobile.
+- Email.
+- Address.
+- GSTIN.
+- Opening balance.
+- Purchase history.
+- Outstanding supplier payments.
+
+## 8. PURCHASE MANAGEMENT
+
+- Create purchase orders.
+- Select supplier.
+- Add multiple furniture products.
+- Quantity and purchase price.
+- GST configuration.
+- Discounts.
+- Shipping and other charges.
+- Purchase date.
+- Expected delivery date.
+- Purchase status.
+- Record supplier payments.
+- Receive stock.
+- Print purchase invoices.
+
+## 9. SALES AND BILLING
+
+Create a simple POS-style sales interface.
+
+Features:
+- Search products by name or SKU.
+- Add products to cart.
+- Select product variations.
+- Quantity and price.
+- Discount.
+- GST calculation.
+- Delivery charges.
+- Additional charges.
+- Grand total.
+- Payment received.
+- Outstanding balance.
+
+Support:
+- Cash.
+- UPI.
+- Card.
+- Bank transfer.
+- Credit sales.
+
+Generate automatic invoice numbers.
+
+Provide printable A4 and thermal receipts.
+
+## 10. QUOTATIONS AND CUSTOMER ORDERS
+
+- Create quotations.
+- Add multiple products.
+- Custom product descriptions.
+- Add custom dimensions.
+- Add special finishing requirements.
+- Set quotation validity.
+- Convert quotation into sales order.
+- Record advance payments.
+- Track remaining payments.
+- Print quotations and order confirmations.
+
+Order statuses:
+- Quotation
+- Confirmed
+- Processing
+- Ready
+- Dispatched
+- Delivered
+- Completed
+- Cancelled
+
+## 11. CUSTOM FURNITURE ORDERS
+
+Support made-to-order furniture.
+
+Fields:
+- Customer.
+- Product description.
+- Custom dimensions.
+- Material.
+- Colour.
+- Design reference photograph.
+- Agreed price.
+- Advance amount.
+- Expected completion date.
+- Production notes.
+- Order status.
+
+Allow staff to update production progress.
+
+## 12. DELIVERY MANAGEMENT
+
+- Delivery address.
+- Customer contact.
+- Delivery date.
+- Delivery time.
+- Delivery charges.
+- Assigned delivery person.
+- Vehicle details.
+- Delivery status.
+- Delivery notes.
+- Delivery confirmation.
+
+Statuses:
+- Pending
+- Scheduled
+- Out for Delivery
+- Delivered
+- Failed
+
+## 13. INSTALLATION MANAGEMENT
+
+- Installation required or not.
+- Installation date.
+- Assigned technician.
+- Installation charges.
+- Installation status.
+- Customer confirmation.
+- Installation notes.
+
+## 14. PAYMENT MANAGEMENT
+
+- Advance payments.
+- Partial payments.
+- Full payments.
+- Customer outstanding.
+- Supplier payments.
+- Payment history.
+- Payment receipts.
+- Refund records.
+- Daily collection report.
+
+Maintain accurate transaction records and prevent duplicate payment entries.
+
+## 15. EXPENSE MANAGEMENT
+
+- Shop rent.
+- Electricity.
+- Employee salary.
+- Transportation.
+- Maintenance.
+- Packaging.
+- Other expenses.
+
+Allow expense categories, date filters and reports.
+
+## 16. REPORTS
+
+Create reports for:
+- Daily sales.
+- Monthly sales.
+- Product-wise sales.
+- Category-wise sales.
+- Profit estimates.
+- Purchase reports.
+- Inventory reports.
+- Low stock.
+- Damaged stock.
+- Customer outstanding.
+- Supplier outstanding.
+- Payment collection.
+- Delivery status.
+- Expense reports.
+
+Support PDF and Excel exports.
+
+## 17. SETTINGS
+
+### My Profile
+- Change name.
+- Change email.
+- Change mobile number.
+- Upload profile photo.
+
+### Security
+- Change password.
+- Verify current password.
+- Confirm new password.
+- Logout.
+
+### Business Settings
+- Shop name.
+- Shop logo.
+- Address.
+- Phone.
+- Email.
+- GSTIN.
+- Invoice prefix.
+- Invoice footer.
+- Currency: INR.
+- Default GST settings.
+- Default delivery charges.
+- Receipt configuration.
+
+## 18. USER MANAGEMENT
+
+- Single business.
+- Single branch.
+- Admin account.
+- Optional staff accounts.
+- Role-based permissions.
+- Admin can create and manage staff.
+- Control access to sales, purchases, inventory and reports.
+
+Do not implement multi-branch functionality.
+
+## 19. SIDEBAR NAVIGATION
+
+1. Dashboard
+2. Products
+3. Categories
+4. Inventory
+5. Customers
+6. Suppliers
+7. Purchases
+8. Sales
+9. Quotations
+10. Customer Orders
+11. Custom Orders
+12. Deliveries
+13. Installations
+14. Payments
+15. Expenses
+16. Reports
+17. Users
+18. Settings
+
+## 20. TECHNICAL REQUIREMENTS
+
+- Laravel latest stable version compatible with dependencies.
+- PHP 8.2 or higher.
+- MySQL.
+- Livewire.
+- Tailwind CSS.
+- Laravel authentication.
+- Database migrations and seeders.
+- Secure file uploads.
+- Form validation.
+- Database transactions for financial operations.
+- Decimal database fields for financial amounts.
+- Role-based authorization.
+- Audit logs.
+- Pagination and filters.
+- Reusable components.
+- Proper database relationships.
+- Demo data for testing.
+
+## 21. IMPORTANT DEVELOPMENT RULES
+
+- Build a fully functional application, not just a UI prototype.
+- Every button, form, filter and action must work.
+- Avoid unnecessary features and complexity.
+- Maintain stock accuracy.
+- Never deduct stock twice for the same sale.
+- Maintain transaction history.
+- Do not permanently delete financial records.
+- Use confirmation dialogs for important actions.
+- Provide a README with installation instructions.
+- Include Docker configuration where practical.
+- Include a demo admin account through seeders.
+- Ensure the application can be installed on a standard Laravel-compatible VPS.
+
+## FINAL OBJECTIVE
+
+Deliver a complete, lightweight, easy-to-use Furniture Shop Management System for Indian businesses.
+
+The software should help a furniture shop owner manage products, stock, purchases, sales, custom orders, customer payments, delivery and installation from one simple dashboard.
