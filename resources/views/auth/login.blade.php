@@ -62,12 +62,12 @@
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2 text-center">Quick Demo Accounts</div>
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" 
-                        @click="email = 'admin@furniture.test'; password = 'password'"
+                        onclick="document.getElementById('email').value = 'admin@furniture.test'; document.getElementById('password').value = 'password';"
                         class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded text-xs text-slate-700 text-center font-medium">
                     ⚡ Admin Demo
                 </button>
                 <button type="button" 
-                        @click="email = 'staff@furniture.test'; password = 'password'"
+                        onclick="document.getElementById('email').value = 'staff@furniture.test'; document.getElementById('password').value = 'password';"
                         class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded text-xs text-slate-700 text-center font-medium">
                     ⚡ Staff Demo
                 </button>
@@ -75,5 +75,6 @@
             <p class="text-[11px] text-slate-400 text-center mt-2">Password: <code class="text-slate-600">password</code></p>
         </div>
     </div>
+    @livewireScripts
 </body>
 </html>
