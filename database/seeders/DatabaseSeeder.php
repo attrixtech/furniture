@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Users
         $admin = User::firstOrCreate(
-            ['email' => 'admin@furniture.test'],
+            ['email' => 'admin@thrumble.furniture'],
             [
                 'name' => 'Rajesh Sharma (Admin)',
                 'phone' => '9811223344',
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $staff = User::firstOrCreate(
-            ['email' => 'staff@furniture.test'],
+            ['email' => 'staff@thrumble.furniture'],
             [
                 'name' => 'Amit Verma (Sales Staff)',
                 'phone' => '9822334455',
@@ -60,17 +60,17 @@ class DatabaseSeeder extends Seeder
 
         // 2. Settings
         $settings = [
-            'shop_name' => 'Royal Comforts Furniture Showroom',
+            'shop_name' => 'thrumble.furniture',
             'shop_tagline' => 'Crafting Elegance for Indian Homes Since 1998',
             'shop_address' => 'Plot 42-45, Ring Road Furniture Hub, Kirti Nagar',
             'shop_city' => 'New Delhi',
             'shop_state' => 'Delhi',
             'shop_pincode' => '110015',
             'shop_phone' => '+91 98112 23344',
-            'shop_email' => 'info@royalcomforts.in',
+            'shop_email' => 'info@thrumble.furniture',
             'shop_gstin' => '07AAAAA1234A1Z8',
-            'invoice_prefix' => 'RCF-',
-            'invoice_footer' => 'Thank you for choosing Royal Comforts! Goods once sold carry a 1-year manufacturing defect warranty. Exchange within 7 days against invoice.',
+            'invoice_prefix' => 'TF-',
+            'invoice_footer' => 'Thank you for choosing thrumble.furniture! Goods once sold carry a 1-year manufacturing defect warranty. Exchange within 7 days against invoice.',
             'currency_symbol' => '₹',
             'currency_code' => 'INR',
             'default_gst_rate' => '18',
@@ -257,7 +257,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Royal Heritage Sheesham Solid Wood Bed',
                 'barcode' => '890100100001',
                 'category_id' => $categories['Bed']->id,
-                'brand' => 'Royal Comforts',
+                'brand' => 'thrumble.furniture',
                 'description' => 'Handcrafted solid Sheesham wood bed with diamond headboard cushioning and heavy hydraulic storage compartment.',
                 'image' => null,
                 'purchase_price' => 22000,
@@ -299,7 +299,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Chesterfield Hand-Tufted Velvet Sofa',
                 'barcode' => '890100100002',
                 'category_id' => $categories['Sofa']->id,
-                'brand' => 'Royal Comforts',
+                'brand' => 'thrumble.furniture',
                 'description' => 'Classic deep button tufted Chesterfield sofa padded with 40-density Sleepwell foam and brass stud accents.',
                 'purchase_price' => 18000,
                 'selling_price' => 28500,
@@ -340,7 +340,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Imperial 6-Seater Teak Wood Dining Table with Cushioned Chairs',
                 'barcode' => '890100100003',
                 'category_id' => $categories['Dining Table']->id,
-                'brand' => 'Royal Comforts',
+                'brand' => 'thrumble.furniture',
                 'description' => 'Solid Teak wood 6-seater dining set with heat-resistant top finish and 6 ergonomic upholstered chairs.',
                 'purchase_price' => 28000,
                 'selling_price' => 44900,
@@ -396,7 +396,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Elite 3-Door Engineered Wood Wardrobe with Mirror & Lockers',
                 'barcode' => '890100100005',
                 'category_id' => $categories['Wardrobe']->id,
-                'brand' => 'Royal Comforts',
+                'brand' => 'thrumble.furniture',
                 'description' => 'Pre-laminated water-resistant borer-proof plywood wardrobe with center mirror panel, dual internal drawers and safe locker.',
                 'purchase_price' => 16500,
                 'selling_price' => 26900,
@@ -424,7 +424,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Nova Floating Wall TV Entertainment Unit with Warm LED',
                 'barcode' => '890100100006',
                 'category_id' => $categories['TV Unit']->id,
-                'brand' => 'Royal Comforts',
+                'brand' => 'thrumble.furniture',
                 'description' => 'Contemporary media console supporting up to 65 inch LED TVs with integrated cable management and concealed drawers.',
                 'purchase_price' => 7200,
                 'selling_price' => 12500,
@@ -498,7 +498,7 @@ class DatabaseSeeder extends Seeder
         // 9. Sales Orders, Items, Payments, Deliveries & Installations
         // Sale 1: Completed Cash & UPI Sale
         $sale1 = Sale::firstOrCreate(
-            ['invoice_number' => 'RCF-2026-0001'],
+            ['invoice_number' => 'TF-2026-0001'],
             [
                 'customer_id' => $customers[1]->id, // Pooja Bhatia
                 'sale_date' => now()->subDays(3)->toDateString(),
@@ -548,7 +548,7 @@ class DatabaseSeeder extends Seeder
                 'amount' => 65500,
                 'payment_method' => 'upi',
                 'transaction_reference' => 'UPI/GPay/9810055443/40192',
-                'notes' => 'Full payment received for invoice RCF-2026-0001',
+                'notes' => 'Full payment received for invoice TF-2026-0001',
                 'user_id' => $staff->id,
             ]
         );
@@ -596,7 +596,7 @@ class DatabaseSeeder extends Seeder
 
         // Sale 2: Outstanding Balance Sale (Dining set)
         $sale2 = Sale::firstOrCreate(
-            ['invoice_number' => 'RCF-2026-0002'],
+            ['invoice_number' => 'TF-2026-0002'],
             [
                 'customer_id' => $customers[0]->id, // Vikram Malhotra
                 'sale_date' => now()->subDays(1)->toDateString(),

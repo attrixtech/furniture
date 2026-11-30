@@ -43,7 +43,7 @@
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] text-slate-500 font-medium">Category & Brand</div>
             <div class="text-xs font-bold text-slate-800 mt-1 truncate">{{ $product->category->name ?? 'Unassigned' }}</div>
-            <div class="text-[11px] text-slate-500 truncate">{{ $product->brand ?? 'Royal Comforts' }}</div>
+            <div class="text-[11px] text-slate-500 truncate">{{ $product->brand ?? 'thrumble.furniture' }}</div>
         </div>
     </div>
 

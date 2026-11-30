@@ -23,7 +23,7 @@
     </div>
 
     <div class="text-center font-bold" style="font-size: 14px;">
-        {{ \App\Models\Setting::get('shop_name', 'Royal Furniture') }}
+        {{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}
     </div>
     <div class="text-center">{{ \App\Models\Setting::get('shop_address') }}</div>
     <div class="text-center">Phone: {{ \App\Models\Setting::get('shop_phone') }}</div>
@@ -105,7 +105,7 @@
     <div class="text-center" style="font-size: 10px;">
         *** THANK YOU FOR YOUR VISIT ***<br>
         1 Year Warranty on Timber & Foam<br>
-        WeBotApp Furniture POS
+        thrumble.furniture POS
     </div>
 </body>
 </html>

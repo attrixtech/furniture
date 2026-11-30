@@ -29,7 +29,7 @@
 
     <div class="header">
         <div>
-            <div class="title">{{ \App\Models\Setting::get('shop_name', 'WeBotApp Furniture') }}</div>
+            <div class="title">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
             <div style="font-size: 11px; color: #64748b;">{{ \App\Models\Setting::get('shop_tagline') }}</div>
             <div style="margin-top: 6px;">{{ \App\Models\Setting::get('shop_address') }}, {{ \App\Models\Setting::get('shop_city') }} - {{ \App\Models\Setting::get('shop_pincode') }}</div>
             <div>Phone: {{ \App\Models\Setting::get('shop_phone') }} | Email: {{ \App\Models\Setting::get('shop_email') }}</div>

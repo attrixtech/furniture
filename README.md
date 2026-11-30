@@ -1,6 +1,6 @@
-# WeBotApp Furniture Shop Manager
+# thrumble.furniture
 
-A complete, lightweight Furniture Shop Management Software built with **Laravel, MySQL, Livewire, Alpine.js, and Tailwind CSS**, designed for Indian furniture retailers, showrooms, wholesalers, and small furniture manufacturers.
+A complete, lightweight Furniture Shop Management Software for **thrumble.furniture** built with **Laravel, MySQL, Livewire, Alpine.js, and Tailwind CSS**, designed for furniture retailers, showrooms, wholesalers, and small furniture manufacturers.
 
 ## Key Modules
 1. **Dashboard**: Sales today/month, outstanding receivables, low stock alerts, pending orders, deliveries, installations, and 6-month revenue chart.
@@ -36,5 +36,9 @@ php artisan serve
 ```
 
 ## Demo Accounts
-- **Admin**: `admin@furniture.test` / `password`
-- **Staff**: `staff@furniture.test` / `password`
+- **Admin**: `admin@thrumble.furniture` / `password`
+- **Staff**: `staff@thrumble.furniture` / `password`
+
+## Credits
+- **Developed by**: [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing by**: [Infusionn Pvt. Ltd.](https://www.infusionn.in)

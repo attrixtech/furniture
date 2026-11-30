@@ -17,7 +17,7 @@ class ExampleTest extends TestCase
 
     public function test_authenticated_user_can_access_dashboard(): void
     {
-        $user = User::where('email', 'admin@furniture.test')->first();
+        $user = User::where('email', 'admin@thrumble.furniture')->first();
         if ($user) {
             $response = $this->actingAs($user)->get('/dashboard');
             $response->assertStatus(200);

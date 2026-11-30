@@ -43,7 +43,7 @@
                     <label class="block text-xs font-medium text-slate-700 mb-1">Product Name *</label>
                     <input type="text" name="name" value="{{ old('name') }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-amber-500 outline-none"
-                           placeholder="e.g. Royal Heritage Solid Teak Wood Bed">
+                           placeholder="e.g. Heritage Solid Teak Wood Bed">
                 </div>
 
                 <div>
@@ -64,7 +64,7 @@
 
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Brand / Maker</label>
-                    <input type="text" name="brand" value="{{ old('brand', 'Royal Comforts') }}" 
+                    <input type="text" name="brand" value="{{ old('brand', 'thrumble.furniture') }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 

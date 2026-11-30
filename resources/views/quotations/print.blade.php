@@ -25,7 +25,7 @@
 
     <div class="header">
         <div>
-            <div class="title">{{ \App\Models\Setting::get('shop_name', 'WeBotApp Furniture') }}</div>
+            <div class="title">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
             <div>{{ \App\Models\Setting::get('shop_address') }}, {{ \App\Models\Setting::get('shop_city') }}</div>
             <div>Phone: {{ \App\Models\Setting::get('shop_phone') }} | GSTIN: {{ \App\Models\Setting::get('shop_gstin') }}</div>
         </div>

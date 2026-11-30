@@ -11,16 +11,16 @@ class SettingController extends Controller
     public function index()
     {
         $settings = [
-            'shop_name' => Setting::get('shop_name', 'WeBotApp Furniture Showroom'),
+            'shop_name' => Setting::get('shop_name', 'thrumble.furniture'),
             'shop_tagline' => Setting::get('shop_tagline', 'Crafting Elegance for Indian Homes'),
             'shop_address' => Setting::get('shop_address', 'Plot 42-45, Ring Road Furniture Hub, Kirti Nagar'),
             'shop_city' => Setting::get('shop_city', 'New Delhi'),
             'shop_state' => Setting::get('shop_state', 'Delhi'),
             'shop_pincode' => Setting::get('shop_pincode', '110015'),
             'shop_phone' => Setting::get('shop_phone', '+91 98112 23344'),
-            'shop_email' => Setting::get('shop_email', 'info@royalcomforts.in'),
+            'shop_email' => Setting::get('shop_email', 'info@thrumble.furniture'),
             'shop_gstin' => Setting::get('shop_gstin', '07AAAAA1234A1Z8'),
-            'invoice_prefix' => Setting::get('invoice_prefix', 'RCF-'),
+            'invoice_prefix' => Setting::get('invoice_prefix', 'TF-'),
             'invoice_footer' => Setting::get('invoice_footer', 'Thank you for shopping with us! Terms: 1 year warranty against manufacturing defects.'),
             'currency_symbol' => Setting::get('currency_symbol', '₹'),
             'currency_code' => Setting::get('currency_code', 'INR'),

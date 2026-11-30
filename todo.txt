@@ -1,4 +1,4 @@
-# Project: WeBotApp Furniture Shop Manager
+# Project: thrumble.furniture
 
 Build a complete, lightweight Furniture Shop Management Software using Laravel, MySQL, Livewire and Tailwind CSS.
 

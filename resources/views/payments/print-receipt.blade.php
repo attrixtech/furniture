@@ -20,7 +20,7 @@
     <div class="box">
         <div class="header">
             <div>
-                <div style="font-size: 18px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'WeBotApp Furniture') }}</div>
+                <div style="font-size: 18px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
                 <div style="font-size: 11px; color: #64748b;">{{ \App\Models\Setting::get('shop_address') }}</div>
                 <div style="font-size: 11px;">Phone: {{ \App\Models\Setting::get('shop_phone') }}</div>
             </div>

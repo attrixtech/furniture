@@ -30,7 +30,7 @@
             <div><strong>Date:</strong> {{ $purchase->purchase_date->format('d M Y') }}</div>
         </div>
         <div style="text-align: right;">
-            <div style="font-size: 14px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'WeBotApp Furniture') }}</div>
+            <div style="font-size: 14px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
             <div>{{ \App\Models\Setting::get('shop_address') }}</div>
             <div>{{ \App\Models\Setting::get('shop_phone') }} | {{ \App\Models\Setting::get('shop_email') }}</div>
             <div><strong>GSTIN:</strong> {{ \App\Models\Setting::get('shop_gstin') }}</div>
