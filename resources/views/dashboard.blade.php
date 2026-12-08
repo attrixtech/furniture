@@ -8,11 +8,11 @@
         <div class="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs flex items-center justify-between">
             <div>
                 <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Today's Sales</div>
-                <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($todaySales, 2) }}</div>
+                <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($todaySales, 2) }}</div>
                 <div class="text-[10px] text-slate-400 mt-0.5">Realtime retail collection</div>
             </div>
             <div class="w-9 h-9 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
-                ₹
+                {{ \App\Support\CountryProfile::currencySymbol() }}
             </div>
         </div>
 
@@ -20,7 +20,7 @@
         <div class="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs flex items-center justify-between">
             <div>
                 <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Sales This Month</div>
-                <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($thisMonthSales, 2) }}</div>
+                <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($thisMonthSales, 2) }}</div>
                 <div class="text-[10px] text-emerald-600 font-medium mt-0.5">Current billing cycle</div>
             </div>
             <div class="w-9 h-9 rounded bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
@@ -32,7 +32,7 @@
         <div class="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs flex items-center justify-between">
             <div>
                 <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Customer Due Balance</div>
-                <div class="text-lg font-bold text-rose-600 font-mono mt-0.5">₹{{ number_format($customerOutstanding, 2) }}</div>
+                <div class="text-lg font-bold text-rose-600 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customerOutstanding, 2) }}</div>
                 <div class="text-[10px] text-slate-400 mt-0.5">Pending collections</div>
             </div>
             <div class="w-9 h-9 rounded bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">
@@ -98,7 +98,7 @@
                     <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wide">
                         Monthly Revenue & Purchases (Last 6 Months)
                     </h2>
-                    <span class="text-[11px] text-slate-400">Values in ₹ INR</span>
+                    <span class="text-[11px] text-slate-400">Values in {{ \App\Support\CountryProfile::currencySymbol() }} {{ \App\Support\CountryProfile::currencyCode() }}</span>
                 </div>
 
                 <div class="space-y-3">
@@ -107,7 +107,7 @@
                             <div class="flex justify-between text-[11px] mb-1">
                                 <span class="font-medium text-slate-700">{{ $bar['month'] }}</span>
                                 <span class="font-mono font-semibold text-slate-900">
-                                    Sales: ₹{{ number_format($bar['sales']) }} &bull; Purchases: ₹{{ number_format($bar['purchases']) }}
+                                    Sales: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bar['sales']) }} &bull; Purchases: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bar['purchases']) }}
                                 </span>
                             </div>
                             <div class="w-full bg-slate-100 rounded-full h-2.5 flex overflow-hidden">
@@ -116,8 +116,8 @@
                                     $salesPct = min(100, round(($bar['sales'] / $maxRef) * 100));
                                     $purchPct = min(100, round(($bar['purchases'] / $maxRef) * 100));
                                 @endphp
-                                <div class="bg-emerald-500 h-2.5 rounded-l-full" style="width: {{ $salesPct }}%" title="Sales: ₹{{ number_format($bar['sales']) }}"></div>
-                                <div class="bg-amber-400 h-2.5 opacity-80" style="width: {{ $purchPct }}%" title="Purchases: ₹{{ number_format($bar['purchases']) }}"></div>
+                                <div class="bg-emerald-500 h-2.5 rounded-l-full" style="width: {{ $salesPct }}%" title="Sales: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bar['sales']) }}"></div>
+                                <div class="bg-amber-400 h-2.5 opacity-80" style="width: {{ $purchPct }}%" title="Purchases: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bar['purchases']) }}"></div>
                             </div>
                         </div>
                     @endforeach
@@ -155,7 +155,7 @@
                                     </td>
                                     <td class="py-2 px-3 text-slate-500">{{ $sale->sale_date->format('d M Y') }}</td>
                                     <td class="py-2 px-3 text-right font-mono font-bold text-slate-900">
-                                        ₹{{ number_format($sale->grand_total, 2) }}
+                                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->grand_total, 2) }}
                                     </td>
                                     <td class="py-2 px-3 text-center">
                                         @if($sale->payment_status === 'paid')
@@ -233,7 +233,7 @@
                             </div>
                             <div class="text-[11px] text-slate-500 flex justify-between">
                                 <span>Cust: {{ $co->customer->name }}</span>
-                                <span class="font-mono font-bold text-slate-700">₹{{ number_format($co->agreed_price) }}</span>
+                                <span class="font-mono font-bold text-slate-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($co->agreed_price) }}</span>
                             </div>
                             <!-- Progress Bar -->
                             <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">

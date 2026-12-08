@@ -39,20 +39,20 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Grand Total Amount</div>
-            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($purchase->grand_total, 2) }}</div>
+            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->grand_total, 2) }}</div>
             <div class="text-[10px] text-slate-400">Total payable for PO</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">Paid Amount</div>
-            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">₹{{ number_format($purchase->paid_amount, 2) }}</div>
+            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->paid_amount, 2) }}</div>
             <div class="text-[10px] text-emerald-600">Disbursed to vendor</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider">Due Amount</div>
             <div class="text-lg font-bold font-mono mt-0.5 {{ $purchase->due_amount > 0 ? 'text-amber-700' : 'text-slate-400' }}">
-                ₹{{ number_format($purchase->due_amount, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->due_amount, 2) }}
             </div>
             <div class="text-[10px] text-slate-400">{{ ucfirst($purchase->payment_status) }}</div>
         </div>
@@ -95,9 +95,9 @@
                         <td class="py-2.5 px-3 text-center font-mono font-bold {{ $item->received_quantity >= $item->quantity ? 'text-emerald-700' : 'text-amber-700' }}">
                             {{ $item->received_quantity }}
                         </td>
-                        <td class="py-2.5 px-3 text-right font-mono text-slate-700">₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td class="py-2.5 px-3 text-right font-mono text-slate-500">₹{{ number_format($item->tax_amount, 2) }} ({{ $item->tax_rate }}%)</td>
-                        <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($item->total_price, 2) }}</td>
+                        <td class="py-2.5 px-3 text-right font-mono text-slate-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_price, 2) }}</td>
+                        <td class="py-2.5 px-3 text-right font-mono text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->tax_amount, 2) }} ({{ $item->tax_rate }}%)</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total_price, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -125,7 +125,7 @@
                         <tr>
                             <td class="py-2 px-3 font-mono font-bold text-slate-900">{{ $p->payment_number }}</td>
                             <td class="py-2 px-3 text-slate-600">{{ $p->payment_date->format('d M Y') }}</td>
-                            <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">₹{{ number_format($p->amount, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->amount, 2) }}</td>
                             <td class="py-2 px-3 font-mono uppercase text-slate-700">{{ $p->payment_method }}</td>
                             <td class="py-2 px-3 text-slate-500 font-mono text-[11px]">{{ $p->transaction_reference ?? '-' }}</td>
                         </tr>
@@ -147,11 +147,11 @@
                 @csrf
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Due Amount on this PO</label>
-                    <div class="text-base font-bold text-amber-700 font-mono">₹{{ number_format($purchase->due_amount, 2) }}</div>
+                    <div class="text-base font-bold text-amber-700 font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->due_amount, 2) }}</div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Payment Amount (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Payment Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="amount" max="{{ $purchase->due_amount }}" value="{{ $purchase->due_amount }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>

@@ -14,9 +14,9 @@
         <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-xs space-y-2 text-xs">
             <h3 class="font-bold text-slate-800 uppercase tracking-wide border-b border-slate-100 pb-1.5">Customer & Summary</h3>
             <div><strong>Customer:</strong> {{ $order->customer->name }} ({{ $order->customer->mobile }})</div>
-            <div><strong>Total Amount:</strong> <span class="font-mono font-bold">₹{{ number_format($order->grand_total, 2) }}</span></div>
-            <div><strong>Advance Paid:</strong> <span class="font-mono text-emerald-700">₹{{ number_format($order->advance_paid, 2) }}</span></div>
-            <div><strong>Balance Due:</strong> <span class="font-mono text-rose-600 font-bold">₹{{ number_format($order->due_amount, 2) }}</span></div>
+            <div><strong>Total Amount:</strong> <span class="font-mono font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($order->grand_total, 2) }}</span></div>
+            <div><strong>Advance Paid:</strong> <span class="font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($order->advance_paid, 2) }}</span></div>
+            <div><strong>Balance Due:</strong> <span class="font-mono text-rose-600 font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($order->due_amount, 2) }}</span></div>
         </div>
 
         <div class="md:col-span-2 bg-white p-4 rounded-lg border border-slate-200 shadow-xs space-y-3">
@@ -41,7 +41,7 @@
                     <th class="py-2 px-3">Item</th>
                     <th class="py-2 px-3">Dimensions & Finish</th>
                     <th class="py-2 px-3 text-center">Qty</th>
-                    <th class="py-2 px-3 text-right">Total (₹)</th>
+                    <th class="py-2 px-3 text-right">Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -50,7 +50,7 @@
                         <td class="py-2 px-3 font-bold text-slate-900">{{ $item->item_name }}</td>
                         <td class="py-2 px-3 text-slate-500 text-[11px]">{{ $item->dimensions ?? '-' }} | {{ $item->finishing_requirements ?? '-' }}</td>
                         <td class="py-2 px-3 text-center font-mono">{{ $item->quantity }}</td>
-                        <td class="py-2 px-3 text-right font-mono font-bold">₹{{ number_format($item->total, 2) }}</td>
+                        <td class="py-2 px-3 text-right font-mono font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>

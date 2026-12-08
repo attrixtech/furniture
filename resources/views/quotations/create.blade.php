@@ -116,7 +116,7 @@
                                 <input type="number" min="1" :name="'items['+idx+'][quantity]'" x-model.number="item.quantity" required class="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono text-center bg-white">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-medium text-slate-500">Unit Price (₹) *</label>
+                                <label class="block text-[10px] font-medium text-slate-500">Unit Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                                 <input type="number" step="0.01" :name="'items['+idx+'][unit_price]'" x-model.number="item.unit_price" required class="w-full px-2 py-1 border border-slate-300 rounded text-xs font-mono text-right bg-white font-bold">
                             </div>
                         </div>
@@ -133,7 +133,7 @@
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="font-mono font-bold text-xs text-slate-800">
-                                    Total: ₹<span x-text="((item.quantity * item.unit_price) * (1 + (item.tax_rate || 0)/100)).toFixed(2)"></span>
+                                    Total: {{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="((item.quantity * item.unit_price) * (1 + (item.tax_rate || 0)/100)).toFixed(2)"></span>
                                 </span>
                                 <button type="button" @click="removeItem(idx)" class="text-rose-500 hover:text-rose-700 text-xs font-medium">Remove</button>
                             </div>
@@ -160,31 +160,31 @@
             <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-xs space-y-2 text-xs">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[11px] text-slate-600">Discount (₹)</label>
+                        <label class="block text-[11px] text-slate-600">Discount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="discount_amount" x-model.number="discount" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right">
                     </div>
                     <div>
-                        <label class="block text-[11px] text-slate-600">Delivery Charges (₹)</label>
+                        <label class="block text-[11px] text-slate-600">Delivery Charges ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="delivery_charges" x-model.number="delivery" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[11px] text-slate-600">Advance Deposit Paid (₹)</label>
+                    <label class="block text-[11px] text-slate-600">Advance Deposit Paid ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="advance_paid" x-model.number="advance" class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right font-bold text-emerald-700">
                 </div>
 
                 <div class="border-t border-slate-200 pt-2 space-y-1">
                     <div class="flex justify-between">
                         <span>Subtotal:</span>
-                        <span class="font-mono">₹<span x-text="subtotal().toFixed(2)"></span></span>
+                        <span class="font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="subtotal().toFixed(2)"></span></span>
                     </div>
                     <div class="flex justify-between">
                         <span>GST Tax:</span>
-                        <span class="font-mono">₹<span x-text="taxTotal().toFixed(2)"></span></span>
+                        <span class="font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="taxTotal().toFixed(2)"></span></span>
                     </div>
                     <div class="flex justify-between text-base font-bold text-slate-900 border-t border-slate-200 pt-1">
                         <span>Estimated Grand Total:</span>
-                        <span class="font-mono text-emerald-700">₹<span x-text="grandTotal().toFixed(2)"></span></span>
+                        <span class="font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="grandTotal().toFixed(2)"></span></span>
                     </div>
                 </div>
 

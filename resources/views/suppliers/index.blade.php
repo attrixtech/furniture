@@ -25,7 +25,7 @@
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider">Total Accounts Payable (We Owe)</div>
-            <div class="text-base font-bold text-amber-700 font-mono mt-0.5">₹{{ number_format($totalPayable, 2) }}</div>
+            <div class="text-base font-bold text-amber-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPayable, 2) }}</div>
             <div class="text-[10px] text-slate-400">Outstanding supplier liabilities</div>
         </div>
 
@@ -63,7 +63,7 @@
                         <th class="py-2.5 px-3">Contact Person</th>
                         <th class="py-2.5 px-3">Mobile & Email</th>
                         <th class="py-2.5 px-3">Location</th>
-                        <th class="py-2.5 px-3 font-mono">GSTIN</th>
+                        <th class="py-2.5 px-3 font-mono">{{ \App\Support\CountryProfile::taxIdLabel() }}</th>
                         <th class="py-2.5 px-3 text-center">Purchase Orders</th>
                         <th class="py-2.5 px-3 text-right">Balance Payable</th>
                         <th class="py-2.5 px-3 text-right">Actions</th>
@@ -100,9 +100,9 @@
                             </td>
                             <td class="py-2.5 px-3 text-right font-mono font-bold">
                                 @if($s->current_balance > 0)
-                                    <span class="text-amber-700">₹{{ number_format($s->current_balance, 2) }}</span>
+                                    <span class="text-amber-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->current_balance, 2) }}</span>
                                 @else
-                                    <span class="text-emerald-700">₹0.00 (Clear)</span>
+                                    <span class="text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}0.00 (Clear)</span>
                                 @endif
                             </td>
                             <td class="py-2.5 px-3 text-right space-x-1">

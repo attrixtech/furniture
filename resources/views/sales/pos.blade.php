@@ -166,7 +166,7 @@
 
                         <div class="mt-3 pt-2 border-t border-slate-100">
                             <div class="flex items-center justify-between">
-                                <div class="font-bold font-mono text-xs text-slate-900" x-text="'₹' + Number(p.selling_price).toLocaleString()"></div>
+                                <div class="font-bold font-mono text-xs text-slate-900" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + Number(p.selling_price).toLocaleString()"></div>
                                 <span class="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold"
                                       :class="p.stock <= 0 ? 'bg-rose-100 text-rose-800' : (p.stock <= p.alert_quantity ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700')"
                                       x-text="p.stock + ' in stock'"></span>
@@ -189,7 +189,7 @@
                                                 :disabled="v.stock <= 0"
                                                 class="w-full py-0.5 px-1.5 bg-slate-100 hover:bg-amber-100 text-slate-800 text-[10px] rounded flex items-center justify-between transition">
                                             <span class="truncate font-medium" x-text="v.name"></span>
-                                            <span class="font-mono font-bold" x-text="'₹' + Number(v.selling_price).toLocaleString()"></span>
+                                            <span class="font-mono font-bold" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + Number(v.selling_price).toLocaleString()"></span>
                                         </button>
                                     </template>
                                 </div>
@@ -214,7 +214,7 @@
                     <select name="customer_id" x-model="customerId" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-amber-500 outline-none">
                         <option value="">Walk-in Cash Customer (No registered account)</option>
                         @foreach($customers as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->mobile }}) - Bal: ₹{{ number_format($c->current_balance) }}</option>
+                            <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->mobile }}) - Bal: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($c->current_balance) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -234,7 +234,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="font-bold text-slate-900 truncate" x-text="item.name"></div>
                                     <div class="text-[10px] font-mono text-slate-400" x-text="item.sku"></div>
-                                    <div class="text-[11px] font-mono text-slate-700" x-text="'₹' + item.unit_price"></div>
+                                    <div class="text-[11px] font-mono text-slate-700" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + item.unit_price"></div>
                                 </div>
 
                                 <div class="flex items-center gap-1.5">
@@ -244,7 +244,7 @@
                                 </div>
 
                                 <div class="text-right">
-                                    <div class="font-bold font-mono text-slate-900" x-text="'₹' + (item.quantity * item.unit_price).toFixed(2)"></div>
+                                    <div class="font-bold font-mono text-slate-900" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + (item.quantity * item.unit_price).toFixed(2)"></div>
                                     <button type="button" @click="removeFromCart(idx)" class="text-rose-500 hover:text-rose-700 text-[10px]">&times; Remove</button>
                                 </div>
 
@@ -267,7 +267,7 @@
                 <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-2 text-xs">
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[11px] text-slate-600 mb-0.5">Bill Discount (₹)</label>
+                            <label class="block text-[11px] text-slate-600 mb-0.5">Bill Discount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                             <input type="number" step="0.01" name="discount_amount" x-model.number="discount" @input="updatePaidDefault()"
                                    class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right bg-white text-xs">
                         </div>
@@ -285,12 +285,12 @@
 
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[11px] text-slate-600 mb-0.5">Delivery Fee (₹)</label>
+                            <label class="block text-[11px] text-slate-600 mb-0.5">Delivery Fee ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                             <input type="number" step="0.01" name="delivery_charges" x-model.number="deliveryCharges" @input="updatePaidDefault()"
                                    class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right bg-white text-xs">
                         </div>
                         <div>
-                            <label class="block text-[11px] text-slate-600 mb-0.5">Other Charges (₹)</label>
+                            <label class="block text-[11px] text-slate-600 mb-0.5">Other Charges ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                             <input type="number" step="0.01" name="additional_charges" x-model.number="additionalCharges" @input="updatePaidDefault()"
                                    class="w-full px-2 py-1 border border-slate-300 rounded font-mono text-right bg-white text-xs">
                         </div>
@@ -301,15 +301,15 @@
                 <div class="border-t border-b border-slate-200 py-2.5 space-y-1.5 text-xs">
                     <div class="flex justify-between text-slate-600">
                         <span>Items Subtotal:</span>
-                        <span class="font-mono font-bold" x-text="'₹' + subtotal().toFixed(2)"></span>
+                        <span class="font-mono font-bold" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + subtotal().toFixed(2)"></span>
                     </div>
                     <div class="flex justify-between text-slate-600">
                         <span>GST Tax (<span x-text="taxRate"></span>%):</span>
-                        <span class="font-mono" x-text="'₹' + taxAmount().toFixed(2)"></span>
+                        <span class="font-mono" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + taxAmount().toFixed(2)"></span>
                     </div>
                     <div class="flex justify-between text-sm font-bold text-slate-900 border-t border-slate-100 pt-1">
                         <span>Grand Total:</span>
-                        <span class="font-mono text-emerald-700 text-base" x-text="'₹' + grandTotal().toFixed(2)"></span>
+                        <span class="font-mono text-emerald-700 text-base" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + grandTotal().toFixed(2)"></span>
                     </div>
                 </div>
 
@@ -328,7 +328,7 @@
                         </div>
                         <div>
                             <div class="flex items-center justify-between mb-0.5">
-                                <label class="block text-[11px] font-bold text-slate-700">Received (₹) *</label>
+                                <label class="block text-[11px] font-bold text-slate-700">Received ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                                 <button type="button" @click="setPaidFull()" class="text-[10px] text-emerald-600 hover:underline">Full</button>
                             </div>
                             <input type="number" step="0.01" name="paid_amount" x-model.number="paidAmount" required 
@@ -338,7 +338,7 @@
 
                     <div class="flex justify-between items-center text-xs font-bold" x-show="dueAmount() > 0">
                         <span class="text-rose-600">Balance Due (Credit):</span>
-                        <span class="font-mono text-rose-700" x-text="'₹' + dueAmount().toFixed(2)"></span>
+                        <span class="font-mono text-rose-700" x-text="'{{ \App\Support\CountryProfile::currencySymbol() }}' + dueAmount().toFixed(2)"></span>
                     </div>
                 </div>
 

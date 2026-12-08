@@ -18,19 +18,19 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Sales Invoiced</div>
-            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($totalSalesAmount, 2) }}</div>
+            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalSalesAmount, 2) }}</div>
             <div class="text-[10px] text-slate-400">Total gross turnover</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">Total Collected</div>
-            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">₹{{ number_format($totalCollected, 2) }}</div>
+            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCollected, 2) }}</div>
             <div class="text-[10px] text-emerald-600">Settled receipts</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
             <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Outstanding Due on Bills</div>
-            <div class="text-lg font-bold font-mono mt-0.5 {{ $totalDue > 0 ? 'text-rose-700' : 'text-slate-800' }}">₹{{ number_format($totalDue, 2) }}</div>
+            <div class="text-lg font-bold font-mono mt-0.5 {{ $totalDue > 0 ? 'text-rose-700' : 'text-slate-800' }}">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalDue, 2) }}</div>
             <div class="text-[10px] text-slate-400">Unsettled credit balance</div>
         </div>
     </div>
@@ -104,9 +104,9 @@
                                     <div class="text-[10px] text-slate-400 font-mono">{{ $s->customer->mobile }}</div>
                                 @endif
                             </td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($s->grand_total, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">₹{{ number_format($s->paid_amount, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $s->due_amount > 0 ? 'text-rose-600' : 'text-slate-400' }}">₹{{ number_format($s->due_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->grand_total, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->paid_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $s->due_amount > 0 ? 'text-rose-600' : 'text-slate-400' }}">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->due_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-center font-mono uppercase text-[11px] text-slate-600">
                                 {{ $s->payment_method }}
                             </td>

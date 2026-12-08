@@ -58,7 +58,7 @@
         @if($reportType === 'daily_sales')
             <div class="flex justify-between items-center border-b border-slate-100 pb-2 mb-3">
                 <h2 class="text-xs font-bold text-slate-800 uppercase">Daily Sales Report ({{ $dateFrom }} to {{ $dateTo }})</h2>
-                <div class="text-xs font-mono font-bold text-emerald-700">Total: ₹{{ number_format($data['totalAmount'], 2) }}</div>
+                <div class="text-xs font-mono font-bold text-emerald-700">Total: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['totalAmount'], 2) }}</div>
             </div>
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
@@ -77,9 +77,9 @@
                             <td class="py-2 px-3 font-mono font-bold">{{ $s->invoice_number }}</td>
                             <td class="py-2 px-3">{{ $s->sale_date->format('d M Y') }}</td>
                             <td class="py-2 px-3">{{ $s->customer->name ?? 'Walk-in' }}</td>
-                            <td class="py-2 px-3 text-right font-mono font-bold">₹{{ number_format($s->grand_total, 2) }}</td>
-                            <td class="py-2 px-3 text-right font-mono text-emerald-700">₹{{ number_format($s->paid_amount, 2) }}</td>
-                            <td class="py-2 px-3 text-right font-mono text-rose-600">₹{{ number_format($s->due_amount, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->grand_total, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->paid_amount, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->due_amount, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -90,15 +90,15 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div class="p-3 bg-slate-50 rounded border border-slate-200">
                     <div class="text-slate-500">Total Sales Revenue</div>
-                    <div class="text-lg font-bold font-mono text-slate-900">₹{{ number_format($data['profit']['revenue'], 2) }}</div>
+                    <div class="text-lg font-bold font-mono text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['profit']['revenue'], 2) }}</div>
                 </div>
                 <div class="p-3 bg-slate-50 rounded border border-slate-200">
                     <div class="text-slate-500">Estimated Cost of Goods</div>
-                    <div class="text-lg font-bold font-mono text-slate-700">₹{{ number_format($data['profit']['cost'], 2) }}</div>
+                    <div class="text-lg font-bold font-mono text-slate-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['profit']['cost'], 2) }}</div>
                 </div>
                 <div class="p-3 bg-emerald-50 rounded border border-emerald-200">
                     <div class="text-emerald-700 font-semibold">Estimated Gross Profit</div>
-                    <div class="text-lg font-bold font-mono text-emerald-700">₹{{ number_format($data['profit']['gross_profit'], 2) }}</div>
+                    <div class="text-lg font-bold font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['profit']['gross_profit'], 2) }}</div>
                 </div>
                 <div class="p-3 bg-amber-50 rounded border border-amber-200">
                     <div class="text-amber-700 font-semibold">Profit Margin %</div>
@@ -109,7 +109,7 @@
         @elseif($reportType === 'inventory_valuation')
             <div class="flex justify-between items-center border-b border-slate-100 pb-2 mb-3">
                 <h2 class="text-xs font-bold text-slate-800 uppercase">Inventory Valuation & Stock Report</h2>
-                <div class="text-xs font-mono font-bold">Cost Value: ₹{{ number_format($data['costValuation'], 2) }} | Retail Value: ₹{{ number_format($data['retailValuation'], 2) }}</div>
+                <div class="text-xs font-mono font-bold">Cost Value: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['costValuation'], 2) }} | Retail Value: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['retailValuation'], 2) }}</div>
             </div>
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
@@ -127,8 +127,8 @@
                             <td class="py-2 px-3 font-mono">{{ $p->sku }}</td>
                             <td class="py-2 px-3 font-bold">{{ $p->name }}</td>
                             <td class="py-2 px-3 text-center font-mono">{{ $p->stock }}</td>
-                            <td class="py-2 px-3 text-right font-mono">₹{{ number_format($p->purchase_price, 2) }}</td>
-                            <td class="py-2 px-3 text-right font-mono font-bold">₹{{ number_format($p->stock * $p->purchase_price, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->purchase_price, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->stock * $p->purchase_price, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -137,7 +137,7 @@
         @elseif($reportType === 'customer_outstanding')
             <div class="flex justify-between items-center border-b border-slate-100 pb-2 mb-3">
                 <h2 class="text-xs font-bold text-slate-800 uppercase">Customer Outstanding Receivable Report</h2>
-                <div class="text-xs font-mono font-bold text-rose-700">Total Due: ₹{{ number_format($data['totalOutstanding'], 2) }}</div>
+                <div class="text-xs font-mono font-bold text-rose-700">Total Due: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($data['totalOutstanding'], 2) }}</div>
             </div>
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
@@ -145,7 +145,7 @@
                         <th class="py-2 px-3">Customer Name</th>
                         <th class="py-2 px-3">Mobile</th>
                         <th class="py-2 px-3">City</th>
-                        <th class="py-2 px-3 text-right">Outstanding Balance (₹)</th>
+                        <th class="py-2 px-3 text-right">Outstanding Balance ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -154,7 +154,7 @@
                             <td class="py-2 px-3 font-bold">{{ $c->name }}</td>
                             <td class="py-2 px-3 font-mono">{{ $c->mobile }}</td>
                             <td class="py-2 px-3">{{ $c->city }}</td>
-                            <td class="py-2 px-3 text-right font-mono font-bold text-rose-600">₹{{ number_format($c->current_balance, 2) }}</td>
+                            <td class="py-2 px-3 text-right font-mono font-bold text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($c->current_balance, 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>

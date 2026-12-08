@@ -25,7 +25,7 @@
             <div class="text-[11px] text-rose-700">Cumulative loss from reported broken, chipped or ruined furniture stock</div>
         </div>
         <div class="text-lg font-bold text-rose-800 font-mono">
-            ₹{{ number_format($totalLoss, 2) }}
+            {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalLoss, 2) }}
         </div>
     </div>
 
@@ -56,7 +56,7 @@
                                 <div class="text-[10px] font-mono text-slate-400">SKU: {{ $item->product->sku }}</div>
                             </td>
                             <td class="py-2.5 px-3 text-center font-mono font-bold text-rose-700">{{ $item->quantity }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($item->loss_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->loss_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-slate-700 font-medium">{{ ucwords(str_replace('_', ' ', $item->reason)) }}</td>
                             <td class="py-2.5 px-3 text-slate-500 text-[11px]">{{ $item->remarks ?? '-' }}</td>
                             <td class="py-2.5 px-3 text-center">

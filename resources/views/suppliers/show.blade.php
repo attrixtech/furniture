@@ -35,20 +35,20 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Purchase Volume</div>
-            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($totalPurchases, 2) }}</div>
+            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPurchases, 2) }}</div>
             <div class="text-[10px] text-slate-400">{{ $supplier->purchases->count() }} purchase orders</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Amount Paid</div>
-            <div class="text-base font-bold text-emerald-700 font-mono mt-0.5">₹{{ number_format($totalPaid, 2) }}</div>
+            <div class="text-base font-bold text-emerald-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaid, 2) }}</div>
             <div class="text-[10px] text-emerald-600">Disbursed via Bank/UPI/Cash</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider">Payable Balance (We Owe)</div>
             <div class="text-base font-bold {{ $supplier->current_balance > 0 ? 'text-amber-700' : 'text-emerald-700' }} font-mono mt-0.5">
-                ₹{{ number_format($supplier->current_balance, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplier->current_balance, 2) }}
             </div>
             <div class="text-[10px] text-slate-400">Current liability</div>
         </div>
@@ -87,12 +87,12 @@
                                 <a href="{{ route('purchases.show', $po->id) }}" class="hover:text-amber-600">{{ $po->purchase_number }}</a>
                             </td>
                             <td class="py-2.5 px-3 text-slate-500">{{ $po->purchase_date->format('d M Y') }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono">₹{{ number_format($po->subtotal, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-slate-500">₹{{ number_format($po->tax_amount + $po->shipping_charges, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($po->grand_total, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">₹{{ number_format($po->paid_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->subtotal, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->tax_amount + $po->shipping_charges, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->grand_total, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->paid_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-right font-mono font-bold {{ $po->due_amount > 0 ? 'text-amber-700' : 'text-slate-400' }}">
-                                ₹{{ number_format($po->due_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->due_amount, 2) }}
                             </td>
                             <td class="py-2.5 px-3 text-center">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase
@@ -138,7 +138,7 @@
                             <td class="py-2.5 px-3 text-slate-500">{{ $pay->payment_date->format('d M Y') }}</td>
                             <td class="py-2.5 px-3 font-mono uppercase text-[11px] text-slate-700">{{ $pay->payment_method }}</td>
                             <td class="py-2.5 px-3 text-slate-600 font-mono text-[11px]">{{ $pay->transaction_reference ?? '-' }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">₹{{ number_format($pay->amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pay->amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-slate-500 text-[11px]">{{ $pay->notes ?? '-' }}</td>
                         </tr>
                     @empty
@@ -164,12 +164,12 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Payable Balance to Supplier</label>
                     <div class="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-900 rounded font-bold font-mono text-sm">
-                        ₹{{ number_format($supplier->current_balance, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplier->current_balance, 2) }}
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount Paid (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount Paid ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="amount" min="1" max="{{ $supplier->current_balance }}" value="{{ $supplier->current_balance }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>

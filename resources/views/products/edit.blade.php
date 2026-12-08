@@ -77,19 +77,19 @@
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Cost Price (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Cost Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="purchase_price" value="{{ old('purchase_price', $product->purchase_price) }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Selling Price (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="selling_price" value="{{ old('selling_price', $product->selling_price) }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">MRP (₹)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">MRP ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="mrp" value="{{ old('mrp', $product->mrp) }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
@@ -190,8 +190,8 @@
                             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
                                 <th class="p-2">Variation Name</th>
                                 <th class="p-2">SKU</th>
-                                <th class="p-2 text-right">Cost (₹)</th>
-                                <th class="p-2 text-right">Selling Price (₹)</th>
+                                <th class="p-2 text-right">Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                                <th class="p-2 text-right">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                                 <th class="p-2 text-center">Stock</th>
                             </tr>
                         </thead>
@@ -200,8 +200,8 @@
                                 <tr>
                                     <td class="p-2 font-medium">{{ $var->name }}</td>
                                     <td class="p-2 font-mono text-slate-600">{{ $var->sku }}</td>
-                                    <td class="p-2 text-right font-mono">₹{{ number_format($var->purchase_price, 2) }}</td>
-                                    <td class="p-2 text-right font-mono font-bold text-slate-900">₹{{ number_format($var->selling_price, 2) }}</td>
+                                    <td class="p-2 text-right font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($var->purchase_price, 2) }}</td>
+                                    <td class="p-2 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($var->selling_price, 2) }}</td>
                                     <td class="p-2 text-center font-bold text-slate-800">{{ $var->stock }}</td>
                                 </tr>
                             @endforeach

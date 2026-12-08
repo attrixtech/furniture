@@ -192,13 +192,15 @@ class ReportController extends Controller
                     ]);
                 }
             } elseif ($reportType === 'customer_outstanding') {
-                fputcsv($handle, ['Customer Name', 'Mobile', 'Email', 'City', 'Current Outstanding Balance (INR)']);
+                $currencyCode = \App\Models\Setting::get('currency_code', \App\Support\CountryProfile::currencyCode());
+                fputcsv($handle, ['Customer Name', 'Mobile', 'Email', 'City', "Current Outstanding Balance ({$currencyCode})"]);
                 $customers = Customer::where('current_balance', '>', 0)->get();
                 foreach ($customers as $c) {
                     fputcsv($handle, [$c->name, $c->mobile, $c->email, $c->city, $c->current_balance]);
                 }
             } elseif ($reportType === 'expenses') {
-                fputcsv($handle, ['Date', 'Category', 'Expense Title', 'Amount (INR)', 'Payment Mode', 'Reference']);
+                $currencyCode = \App\Models\Setting::get('currency_code', \App\Support\CountryProfile::currencyCode());
+                fputcsv($handle, ['Date', 'Category', 'Expense Title', "Amount ({$currencyCode})", 'Payment Mode', 'Reference']);
                 $expenses = Expense::whereBetween('expense_date', [$dateFrom, $dateTo])->with('category')->get();
                 foreach ($expenses as $e) {
                     fputcsv($handle, [$e->expense_date->format('Y-m-d'), $e->category->name ?? 'Other', $e->title, $e->amount, strtoupper($e->payment_method), $e->reference_number]);

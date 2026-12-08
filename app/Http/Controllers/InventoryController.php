@@ -233,7 +233,8 @@ class InventoryController extends Controller
 
         return response()->stream(function () use ($products) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['SKU', 'Product Name', 'Category', 'Variation', 'Available Stock', 'Alert Qty', 'Purchase Price (INR)', 'Selling Price (INR)', 'Total Cost Valuation (INR)', 'Status']);
+            $currencyCode = \App\Models\Setting::get('currency_code', \App\Support\CountryProfile::currencyCode());
+            fputcsv($handle, ['SKU', 'Product Name', 'Category', 'Variation', 'Available Stock', 'Alert Qty', "Purchase Price ({$currencyCode})", "Selling Price ({$currencyCode})", "Total Cost Valuation ({$currencyCode})", 'Status']);
 
             foreach ($products as $p) {
                 if ($p->has_variations && $p->variations->isNotEmpty()) {

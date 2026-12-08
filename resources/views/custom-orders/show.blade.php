@@ -21,15 +21,15 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Agreed Price</div>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹{{ number_format($customOrder->agreed_price, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customOrder->agreed_price, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">Advance Paid</div>
-            <div class="text-lg font-bold font-mono text-emerald-700 mt-0.5">₹{{ number_format($customOrder->advance_amount, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-emerald-700 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customOrder->advance_amount, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Balance Due</div>
-            <div class="text-lg font-bold font-mono text-rose-700 mt-0.5">₹{{ number_format($customOrder->balance_amount, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-rose-700 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customOrder->balance_amount, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs text-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Customer</div>
@@ -117,7 +117,7 @@
             <form method="POST" action="{{ route('custom-orders.payment', $customOrder->id) }}" class="space-y-3">
                 @csrf
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" max="{{ $customOrder->balance_amount }}" name="amount" value="{{ $customOrder->balance_amount }}" required class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold">
                 </div>
                 <div class="grid grid-cols-2 gap-2">

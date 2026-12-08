@@ -385,6 +385,7 @@ class SaleController extends Controller
             ]);
         });
 
-        return back()->with('success', 'Payment of ₹' . number_format($validated['amount'], 2) . ' recorded for ' . $sale->invoice_number . '.');
+        $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        return back()->with('success', 'Payment of ' . $currency . number_format($validated['amount'], 2) . ' recorded for ' . $sale->invoice_number . '.');
     }
 }

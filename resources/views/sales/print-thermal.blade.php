@@ -22,12 +22,20 @@
         <button onclick="window.print()" style="padding: 4px 10px; font-family: sans-serif; font-size: 11px; cursor: pointer;">Print Receipt</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+        $shopTaxId = \App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId());
+    @endphp
     <div class="text-center font-bold" style="font-size: 14px;">
-        {{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}
+        {{ \App\Models\Setting::get('shop_name', config('branding.name')) }}
     </div>
-    <div class="text-center">{{ \App\Models\Setting::get('shop_address') }}</div>
-    <div class="text-center">Phone: {{ \App\Models\Setting::get('shop_phone') }}</div>
-    <div class="text-center">GSTIN: {{ \App\Models\Setting::get('shop_gstin') }}</div>
+    <div class="text-center">{{ \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::fullAddress()) }}</div>
+    <div class="text-center">Phone: {{ \App\Models\Setting::get('shop_phone', \App\Support\CountryProfile::phone()) }}</div>
+    @if($shopTaxId)
+        <div class="text-center">{{ $taxIdLabel }}: {{ $shopTaxId }}</div>
+    @endif
 
     <div class="divider"></div>
 
@@ -66,36 +74,36 @@
     <table>
         <tr>
             <td>Subtotal:</td>
-            <td class="text-right">₹{{ number_format($sale->subtotal, 2) }}</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($sale->subtotal, 2) }}</td>
         </tr>
         <tr>
-            <td>GST Tax:</td>
-            <td class="text-right">₹{{ number_format($sale->tax_amount, 2) }}</td>
+            <td>{{ $taxLabel }} Tax:</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($sale->tax_amount, 2) }}</td>
         </tr>
         @if($sale->delivery_charges > 0)
             <tr>
                 <td>Delivery:</td>
-                <td class="text-right">₹{{ number_format($sale->delivery_charges, 2) }}</td>
+                <td class="text-right">{{ $currencySymbol }}{{ number_format($sale->delivery_charges, 2) }}</td>
             </tr>
         @endif
         @if($sale->discount_amount > 0)
             <tr>
                 <td>Discount:</td>
-                <td class="text-right">-₹{{ number_format($sale->discount_amount, 2) }}</td>
+                <td class="text-right">-{{ $currencySymbol }}{{ number_format($sale->discount_amount, 2) }}</td>
             </tr>
         @endif
         <tr class="font-bold" style="font-size: 13px;">
             <td>GRAND TOTAL:</td>
-            <td class="text-right">₹{{ number_format($sale->grand_total, 2) }}</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($sale->grand_total, 2) }}</td>
         </tr>
         <tr>
             <td>Paid ({{ strtoupper($sale->payment_method) }}):</td>
-            <td class="text-right font-bold">₹{{ number_format($sale->paid_amount, 2) }}</td>
+            <td class="text-right font-bold">{{ $currencySymbol }}{{ number_format($sale->paid_amount, 2) }}</td>
         </tr>
         @if($sale->due_amount > 0)
             <tr class="font-bold">
                 <td>DUE BALANCE:</td>
-                <td class="text-right">₹{{ number_format($sale->due_amount, 2) }}</td>
+                <td class="text-right">{{ $currencySymbol }}{{ number_format($sale->due_amount, 2) }}</td>
             </tr>
         @endif
     </table>
@@ -104,8 +112,10 @@
 
     <div class="text-center" style="font-size: 10px;">
         *** THANK YOU FOR YOUR VISIT ***<br>
-        1 Year Warranty on Timber & Foam<br>
-        thrumble.furniture POS
+        1 Year Warranty on Timber &amp; Foam
+        @if(config('branding.powered_by'))
+            <br>{{ config('branding.powered_by') }}
+        @endif
     </div>
 </body>
 </html>

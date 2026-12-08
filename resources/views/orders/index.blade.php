@@ -46,8 +46,8 @@
                             </td>
                             <td class="py-2.5 px-3 font-medium text-slate-800">{{ $order->customer->name }}</td>
                             <td class="py-2.5 px-3 text-slate-500">{{ $order->quotation_date->format('d M Y') }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($order->grand_total, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">₹{{ number_format($order->advance_paid, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($order->grand_total, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($order->advance_paid, 2) }}</td>
                             <td class="py-2.5 px-3 text-center">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-800">
                                     {{ $order->status }}

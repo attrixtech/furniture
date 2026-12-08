@@ -35,13 +35,13 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Estimated Total</div>
-            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">₹{{ number_format($quotation->grand_total, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-slate-900 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->grand_total, 2) }}</div>
             <div class="text-[10px] text-slate-400">Valid until: {{ $quotation->valid_until ? $quotation->valid_until->format('d M Y') : 'N/A' }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">Advance Paid</div>
-            <div class="text-lg font-bold font-mono text-emerald-700 mt-0.5">₹{{ number_format($quotation->advance_paid, 2) }}</div>
-            <div class="text-[10px] text-slate-400">Balance: ₹{{ number_format($quotation->due_amount, 2) }}</div>
+            <div class="text-lg font-bold font-mono text-emerald-700 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->advance_paid, 2) }}</div>
+            <div class="text-[10px] text-slate-400">Balance: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->due_amount, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Order Status</div>
@@ -75,7 +75,7 @@
                     <th class="py-2 px-3 text-center">Qty</th>
                     <th class="py-2 px-3 text-right">Unit Price</th>
                     <th class="py-2 px-3 text-right">Tax</th>
-                    <th class="py-2 px-3 text-right">Line Total (₹)</th>
+                    <th class="py-2 px-3 text-right">Line Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -87,9 +87,9 @@
                             <div>Finish: {{ $item->finishing_requirements ?? 'Standard' }}</div>
                         </td>
                         <td class="py-2 px-3 text-center font-mono font-bold">{{ $item->quantity }}</td>
-                        <td class="py-2 px-3 text-right font-mono">₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td class="py-2 px-3 text-right font-mono text-slate-500">₹{{ number_format($item->tax_amount, 2) }}</td>
-                        <td class="py-2 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($item->total, 2) }}</td>
+                        <td class="py-2 px-3 text-right font-mono">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_price, 2) }}</td>
+                        <td class="py-2 px-3 text-right font-mono text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->tax_amount, 2) }}</td>
+                        <td class="py-2 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>

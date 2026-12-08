@@ -21,11 +21,11 @@
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Custom Revenue</div>
-            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($totalCustomRevenue, 2) }}</div>
+            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCustomRevenue, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
             <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Balance Receivable</div>
-            <div class="text-lg font-bold text-rose-700 font-mono mt-0.5">₹{{ number_format($totalBalanceDue, 2) }}</div>
+            <div class="text-lg font-bold text-rose-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalBalanceDue, 2) }}</div>
         </div>
     </div>
 
@@ -56,8 +56,8 @@
                                 <div class="font-bold text-slate-900">{{ $co->product_name }}</div>
                                 <div class="text-[10px] text-slate-500">{{ $co->custom_dimensions }} &bull; {{ $co->material ?? 'Timber' }}</div>
                             </td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold">₹{{ number_format($co->agreed_price, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $co->balance_amount > 0 ? 'text-rose-600' : 'text-slate-800' }}">₹{{ number_format($co->balance_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($co->agreed_price, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $co->balance_amount > 0 ? 'text-rose-600' : 'text-slate-800' }}">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($co->balance_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-center">
                                 <div class="w-20 bg-slate-200 rounded-full h-1.5 mx-auto">
                                     <div class="bg-purple-600 h-1.5 rounded-full" style="width: {{ $co->progress_percentage }}%"></div>

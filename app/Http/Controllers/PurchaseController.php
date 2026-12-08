@@ -317,7 +317,8 @@ class PurchaseController extends Controller
             ]);
         });
 
-        return back()->with('success', 'Payment of ₹' . number_format($validated['amount'], 2) . ' recorded for ' . $purchase->purchase_number . '.');
+        $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        return back()->with('success', 'Payment of ' . $currency . number_format($validated['amount'], 2) . ' recorded for ' . $purchase->purchase_number . '.');
     }
 
     public function print(Purchase $purchase)

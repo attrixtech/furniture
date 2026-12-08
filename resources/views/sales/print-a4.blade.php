@@ -27,13 +27,28 @@
         <button onclick="window.print()" style="padding: 8px 18px; background: #0f172a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Print Tax Invoice</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+        $shopName = \App\Models\Setting::get('shop_name', config('branding.name'));
+        $shopTagline = \App\Models\Setting::get('shop_tagline', config('branding.tagline'));
+        $shopAddress = \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::street());
+        $shopCity = \App\Models\Setting::get('shop_city', \App\Support\CountryProfile::city());
+        $shopPincode = \App\Models\Setting::get('shop_pincode', \App\Support\CountryProfile::postalCode());
+        $shopPhone = \App\Models\Setting::get('shop_phone', \App\Support\CountryProfile::phone());
+        $shopEmail = \App\Models\Setting::get('shop_email', \App\Support\CountryProfile::brandEmail('billing'));
+        $shopTaxId = \App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId());
+    @endphp
     <div class="header">
         <div>
-            <div class="title">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
-            <div style="font-size: 11px; color: #64748b;">{{ \App\Models\Setting::get('shop_tagline') }}</div>
-            <div style="margin-top: 6px;">{{ \App\Models\Setting::get('shop_address') }}, {{ \App\Models\Setting::get('shop_city') }} - {{ \App\Models\Setting::get('shop_pincode') }}</div>
-            <div>Phone: {{ \App\Models\Setting::get('shop_phone') }} | Email: {{ \App\Models\Setting::get('shop_email') }}</div>
-            <div><strong>GSTIN:</strong> {{ \App\Models\Setting::get('shop_gstin') }}</div>
+            <div class="title">{{ $shopName }}</div>
+            <div style="font-size: 11px; color: #64748b;">{{ $shopTagline }}</div>
+            <div style="margin-top: 6px;">{{ $shopAddress }}, {{ $shopCity }} - {{ $shopPincode }}</div>
+            <div>Phone: {{ $shopPhone }} | Email: {{ $shopEmail }}</div>
+            @if($shopTaxId)
+                <div><strong>{{ $taxIdLabel }}:</strong> {{ $shopTaxId }}</div>
+            @endif
         </div>
         <div class="text-right">
             <span class="invoice-badge">TAX INVOICE</span>
@@ -54,7 +69,7 @@
                         Address: {{ $sale->customer->address }}, {{ $sale->customer->city }}<br>
                     @endif
                     @if($sale->customer->gstin)
-                        GSTIN: {{ $sale->customer->gstin }}<br>
+                        {{ $taxIdLabel }}: {{ $sale->customer->gstin }}<br>
                     @endif
                 @endif
             </td>
@@ -75,9 +90,9 @@
                 <th class="text-center">Qty</th>
                 <th class="text-right">Unit Price</th>
                 <th class="text-right">Disc</th>
-                <th class="text-center">GST</th>
+                <th class="text-center">{{ $taxLabel }}</th>
                 <th class="text-right">Tax Amount</th>
-                <th class="text-right">Total (₹)</th>
+                <th class="text-right">Total ({{ $currencySymbol }})</th>
             </tr>
         </thead>
         <tbody>
@@ -91,11 +106,11 @@
                         @endif
                     </td>
                     <td class="text-center font-mono">{{ $item->quantity }}</td>
-                    <td class="text-right font-mono">₹{{ number_format($item->unit_price, 2) }}</td>
-                    <td class="text-right font-mono">₹{{ number_format($item->discount_amount, 2) }}</td>
+                    <td class="text-right font-mono">{{ $currencySymbol }}{{ number_format($item->unit_price, 2) }}</td>
+                    <td class="text-right font-mono">{{ $currencySymbol }}{{ number_format($item->discount_amount, 2) }}</td>
                     <td class="text-center font-mono">{{ $item->tax_rate }}%</td>
-                    <td class="text-right font-mono">₹{{ number_format($item->tax_amount, 2) }}</td>
-                    <td class="text-right font-mono font-bold">₹{{ number_format($item->total, 2) }}</td>
+                    <td class="text-right font-mono">{{ $currencySymbol }}{{ number_format($item->tax_amount, 2) }}</td>
+                    <td class="text-right font-mono font-bold">{{ $currencySymbol }}{{ number_format($item->total, 2) }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -104,36 +119,36 @@
     <div class="totals">
         <div class="totals-row">
             <span>Subtotal:</span>
-            <span class="font-mono">₹{{ number_format($sale->subtotal, 2) }}</span>
+            <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->subtotal, 2) }}</span>
         </div>
         <div class="totals-row">
-            <span>GST Tax (CGST+SGST):</span>
-            <span class="font-mono">₹{{ number_format($sale->tax_amount, 2) }}</span>
+            <span>{{ $taxLabel }} Tax:</span>
+            <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->tax_amount, 2) }}</span>
         </div>
         @if($sale->delivery_charges > 0)
             <div class="totals-row">
                 <span>Delivery Charges:</span>
-                <span class="font-mono">₹{{ number_format($sale->delivery_charges, 2) }}</span>
+                <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->delivery_charges, 2) }}</span>
             </div>
         @endif
         @if($sale->discount_amount > 0)
             <div class="totals-row">
                 <span>Discount:</span>
-                <span class="font-mono">-₹{{ number_format($sale->discount_amount, 2) }}</span>
+                <span class="font-mono">-{{ $currencySymbol }}{{ number_format($sale->discount_amount, 2) }}</span>
             </div>
         @endif
         <div class="totals-row grand-total">
             <span>Grand Total:</span>
-            <span class="font-mono">₹{{ number_format($sale->grand_total, 2) }}</span>
+            <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->grand_total, 2) }}</span>
         </div>
         <div class="totals-row" style="color: #047857; font-weight: bold;">
             <span>Amount Received:</span>
-            <span class="font-mono">₹{{ number_format($sale->paid_amount, 2) }}</span>
+            <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->paid_amount, 2) }}</span>
         </div>
         @if($sale->due_amount > 0)
             <div class="totals-row" style="color: #be123c; font-weight: bold;">
                 <span>Balance Due:</span>
-                <span class="font-mono">₹{{ number_format($sale->due_amount, 2) }}</span>
+                <span class="font-mono">{{ $currencySymbol }}{{ number_format($sale->due_amount, 2) }}</span>
             </div>
         @endif
     </div>
@@ -142,8 +157,11 @@
         <div><strong>Terms & Warranty:</strong> {{ \App\Models\Setting::get('invoice_footer') }}</div>
         <div style="margin-top: 30px; display: flex; justify-content: space-between;">
             <div>Customer Signature</div>
-            <div>For {{ \App\Models\Setting::get('shop_name') }}<br><br>Authorized Signatory</div>
+            <div>For {{ $shopName }}<br><br>Authorized Signatory</div>
         </div>
+        @if(config('branding.powered_by'))
+            <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #94a3b8;">{{ config('branding.powered_by') }}</div>
+        @endif
     </div>
 </body>
 </html>

@@ -55,11 +55,11 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Agreed Price (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Agreed Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="agreed_price" required class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Advance Amount (₹)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Advance Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="advance_amount" value="0" class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold text-emerald-700 outline-none">
                 </div>
                 <div>

@@ -32,13 +32,13 @@
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Cost Valuation (Purchase)</div>
-            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($purchaseValuation, 2) }}</div>
+            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchaseValuation, 2) }}</div>
             <div class="text-[10px] text-slate-400">Total invested inventory cost</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Retail Valuation (Selling)</div>
-            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">₹{{ number_format($retailValuation, 2) }}</div>
+            <div class="text-lg font-bold text-emerald-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($retailValuation, 2) }}</div>
             <div class="text-[10px] text-emerald-600 font-medium">Estimated realization</div>
         </div>
 
@@ -111,8 +111,8 @@
                                 @endif
                             </td>
                             <td class="py-2.5 px-3 text-slate-600">{{ $prod->category->name ?? 'N/A' }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-slate-600">₹{{ number_format($prod->purchase_price, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($prod->selling_price, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-slate-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($prod->purchase_price, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($prod->selling_price, 2) }}</td>
                             <td class="py-2.5 px-3 text-center">
                                 @if($prod->stock <= 0)
                                     <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">0 (Out of stock)</span>
@@ -124,7 +124,7 @@
                             </td>
                             <td class="py-2.5 px-3 text-center font-mono text-slate-500">{{ $prod->alert_quantity }}</td>
                             <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-800">
-                                ₹{{ number_format($prod->stock * $prod->purchase_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($prod->stock * $prod->purchase_price, 2) }}
                             </td>
                             <td class="py-2.5 px-3 text-right">
                                 <button type="button" 

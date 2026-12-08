@@ -6,7 +6,7 @@
     <div class="flex items-center justify-between bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
         <div>
             <h1 class="text-sm font-bold text-slate-800">Add New Customer Profile</h1>
-            <p class="text-xs text-slate-500">Record customer contact, delivery address, GSTIN and opening balance</p>
+            <p class="text-xs text-slate-500">Record customer contact, delivery address, {{ \App\Support\CountryProfile::taxIdLabel() }} and opening balance</p>
         </div>
         <a href="{{ route('customers.index') }}" class="text-xs text-slate-600 hover:text-slate-900 font-medium">
             &larr; Back to Customers
@@ -50,7 +50,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">GSTIN Number (Optional)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }} Number (Optional)</label>
                     <input type="text" name="gstin" value="{{ old('gstin') }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono uppercase focus:ring-1 focus:ring-amber-500 outline-none"
                            placeholder="e.g. 07AAAAA1234A1Z5">
@@ -80,7 +80,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Opening Balance (₹)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Opening Balance ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="opening_balance" value="{{ old('opening_balance', 0) }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono focus:ring-1 focus:ring-amber-500 outline-none" placeholder="0.00">
                     <span class="text-[10px] text-slate-400">Positive value means customer owes money</span>

@@ -17,12 +17,15 @@
         <button onclick="window.print()" style="padding: 8px 16px; background: #0f172a; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Print Receipt</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+    @endphp
     <div class="box">
         <div class="header">
             <div>
-                <div style="font-size: 18px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
-                <div style="font-size: 11px; color: #64748b;">{{ \App\Models\Setting::get('shop_address') }}</div>
-                <div style="font-size: 11px;">Phone: {{ \App\Models\Setting::get('shop_phone') }}</div>
+                <div style="font-size: 18px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', config('branding.name')) }}</div>
+                <div style="font-size: 11px; color: #64748b;">{{ \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::fullAddress()) }}</div>
+                <div style="font-size: 11px;">Phone: {{ \App\Models\Setting::get('shop_phone', \App\Support\CountryProfile::phone()) }}</div>
             </div>
             <div style="text-align: right;">
                 <div style="font-weight: bold; font-size: 14px;">PAYMENT RECEIPT</div>
@@ -45,14 +48,14 @@
         </div>
         @if($payment->transaction_reference)
             <div class="row">
-                <span>Reference / UTR:</span>
+                <span>Reference / Transaction ID:</span>
                 <span style="font-family: monospace;">{{ $payment->transaction_reference }}</span>
             </div>
         @endif
 
         <div class="amount-box">
             <span>AMOUNT:</span>
-            <span>₹{{ number_format($payment->amount, 2) }}</span>
+            <span>{{ $currencySymbol }}{{ number_format($payment->amount, 2) }}</span>
         </div>
 
         @if($payment->notes)
@@ -63,6 +66,9 @@
             <div>Customer / Receiver Signature</div>
             <div>Authorized Signatory ({{ $payment->user->name ?? 'Admin' }})</div>
         </div>
+        @if(config('branding.powered_by'))
+            <div style="margin-top: 16px; text-align: center; font-size: 10px; color: #94a3b8;">{{ config('branding.powered_by') }}</div>
+        @endif
     </div>
 </body>
 </html>

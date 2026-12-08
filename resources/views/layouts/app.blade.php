@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'thrumble.furniture' }}</title>
+    <title>{{ $title ?? config('branding.name') }}</title>
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,10 +42,14 @@
             <!-- Brand / Logo -->
             <div class="h-14 px-4 flex items-center justify-between border-b border-slate-800 bg-slate-950">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-semibold text-white tracking-tight">
-                    <span class="w-7 h-7 rounded bg-amber-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-sm">T</span>
+                    @if(config('branding.logo'))
+                        <img src="{{ asset(config('branding.logo')) }}" alt="{{ config('branding.name') }}" class="w-7 h-7 rounded object-contain bg-white p-0.5 shadow-sm">
+                    @else
+                        <span class="w-7 h-7 rounded bg-amber-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-sm">{{ strtoupper(substr(config('branding.name'), 0, 1)) }}</span>
+                    @endif
                     <div class="leading-tight">
-                        <div class="text-xs font-bold text-slate-100 tracking-wide">thrumble.furniture</div>
-                        <div class="text-[10px] text-amber-400 font-medium truncate max-w-[150px]">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
+                        <div class="text-xs font-bold text-slate-100 tracking-wide truncate max-w-[150px]">{{ config('branding.name') }}</div>
+                        <div class="text-[10px] text-amber-400 font-medium truncate max-w-[150px]">{{ \App\Models\Setting::get('shop_name', config('branding.name')) }}</div>
                     </div>
                 </a>
                 <button @click="sidebarOpen = false" class="md:hidden text-slate-400 hover:text-white">
@@ -128,7 +132,7 @@
                     <button @click="sidebarOpen = true" class="md:hidden text-slate-500 hover:text-slate-700 p-1">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
-                    <h1 class="text-sm font-semibold text-slate-800 tracking-tight">{{ $pageHeader ?? 'thrumble.furniture' }}</h1>
+                    <h1 class="text-sm font-semibold text-slate-800 tracking-tight">{{ $pageHeader ?? config('branding.name') }}</h1>
                 </div>
 
                 <div class="flex items-center gap-3">
@@ -147,7 +151,7 @@
 
                     <!-- Currency indicator -->
                     <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-mono font-medium border border-slate-200">
-                        ₹ INR
+                        {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }} {{ \App\Models\Setting::get('currency_code', \App\Support\CountryProfile::currencyCode()) }}
                     </span>
 
                     <!-- Quick POS Button -->
@@ -225,13 +229,41 @@
             </main>
 
             <!-- Minimal Footer -->
+            @php
+                $footerCopyright = config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name'));
+                $showCredits = config('branding.footer.show_credits');
+                $creditText = trim((string) config('branding.footer.credit_text'));
+                $creditUrl = trim((string) config('branding.footer.credit_url'));
+                $secondaryCreditText = trim((string) config('branding.footer.secondary_credit_text'));
+                $secondaryCreditUrl = trim((string) config('branding.footer.secondary_credit_url'));
+            @endphp
             <footer class="min-h-10 py-2 border-t border-slate-200 bg-white px-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 no-print">
-                <div>thrumble.furniture &copy; {{ date('Y') }}</div>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span>Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-amber-600 underline underline-offset-2">Attrix Technologies</a></span>
-                    <span>&bull;</span>
-                    <span>Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-amber-600 underline underline-offset-2">Infusionn Pvt. Ltd.</a></span>
-                </div>
+                <div>{{ $footerCopyright }}</div>
+                @if($showCredits && ($creditText !== '' || $secondaryCreditText !== ''))
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        @if($creditText !== '')
+                            <span>
+                                @if($creditUrl !== '')
+                                    <a href="{{ $creditUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-amber-600 underline underline-offset-2">{{ $creditText }}</a>
+                                @else
+                                    <span class="font-medium text-slate-700">{{ $creditText }}</span>
+                                @endif
+                            </span>
+                        @endif
+                        @if($creditText !== '' && $secondaryCreditText !== '')
+                            <span>&bull;</span>
+                        @endif
+                        @if($secondaryCreditText !== '')
+                            <span>
+                                @if($secondaryCreditUrl !== '')
+                                    <a href="{{ $secondaryCreditUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-amber-600 underline underline-offset-2">{{ $secondaryCreditText }}</a>
+                                @else
+                                    <span class="font-medium text-slate-700">{{ $secondaryCreditText }}</span>
+                                @endif
+                            </span>
+                        @endif
+                    </div>
+                @endif
             </footer>
         </div>
     </div>

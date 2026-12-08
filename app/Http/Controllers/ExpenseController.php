@@ -70,7 +70,8 @@ class ExpenseController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return redirect()->route('expenses.index')->with('success', 'Expense of ₹' . number_format($expense->amount, 2) . ' logged successfully.');
+        $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        return redirect()->route('expenses.index')->with('success', 'Expense of ' . $currency . number_format($expense->amount, 2) . ' logged successfully.');
     }
 
     public function storeCategory(Request $request)

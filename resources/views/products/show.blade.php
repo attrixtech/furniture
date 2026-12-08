@@ -22,14 +22,14 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] text-slate-500 font-medium">Selling Price</div>
-            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($product->selling_price, 2) }}</div>
-            <div class="text-[10px] text-slate-400">MRP: ₹{{ number_format($product->mrp, 2) }}</div>
+            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->selling_price, 2) }}</div>
+            <div class="text-[10px] text-slate-400">MRP: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->mrp, 2) }}</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] text-slate-500 font-medium">Purchase / Cost Price</div>
-            <div class="text-base font-bold text-slate-700 font-mono mt-0.5">₹{{ number_format($product->purchase_price, 2) }}</div>
-            <div class="text-[10px] text-emerald-600 font-medium">Profit Margin: ₹{{ number_format($product->selling_price - $product->purchase_price, 2) }}</div>
+            <div class="text-base font-bold text-slate-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->purchase_price, 2) }}</div>
+            <div class="text-[10px] text-emerald-600 font-medium">Profit Margin: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->selling_price - $product->purchase_price, 2) }}</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
@@ -43,7 +43,7 @@
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] text-slate-500 font-medium">Category & Brand</div>
             <div class="text-xs font-bold text-slate-800 mt-1 truncate">{{ $product->category->name ?? 'Unassigned' }}</div>
-            <div class="text-[11px] text-slate-500 truncate">{{ $product->brand ?? 'thrumble.furniture' }}</div>
+            <div class="text-[11px] text-slate-500 truncate">{{ $product->brand ?? config('branding.name') }}</div>
         </div>
     </div>
 
@@ -111,8 +111,8 @@
                     <tr class="border-b border-slate-100 bg-slate-50/50 font-semibold text-slate-600">
                         <th class="p-2.5">Variation Name</th>
                         <th class="p-2.5">Variation SKU</th>
-                        <th class="p-2.5 text-right">Cost (₹)</th>
-                        <th class="p-2.5 text-right">Selling Price (₹)</th>
+                        <th class="p-2.5 text-right">Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="p-2.5 text-right">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="p-2.5 text-center">Available Stock</th>
                     </tr>
                 </thead>
@@ -121,8 +121,8 @@
                         <tr>
                             <td class="p-2.5 font-bold text-slate-800">{{ $var->name }}</td>
                             <td class="p-2.5 font-mono text-slate-500 text-[11px]">{{ $var->sku }}</td>
-                            <td class="p-2.5 text-right font-mono text-slate-600">₹{{ number_format($var->purchase_price, 2) }}</td>
-                            <td class="p-2.5 text-right font-mono font-bold text-slate-900">₹{{ number_format($var->selling_price, 2) }}</td>
+                            <td class="p-2.5 text-right font-mono text-slate-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($var->purchase_price, 2) }}</td>
+                            <td class="p-2.5 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($var->selling_price, 2) }}</td>
                             <td class="p-2.5 text-center font-bold text-slate-900">
                                 <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px]">
                                     {{ $var->stock }} in stock

@@ -22,11 +22,11 @@
     <div class="grid grid-cols-2 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Expenses This Month</div>
-            <div class="text-lg font-bold text-rose-700 font-mono mt-0.5">₹{{ number_format($thisMonthTotal, 2) }}</div>
+            <div class="text-lg font-bold text-rose-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($thisMonthTotal, 2) }}</div>
         </div>
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">All-Time Total Expenses</div>
-            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($allTimeTotal, 2) }}</div>
+            <div class="text-lg font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($allTimeTotal, 2) }}</div>
         </div>
     </div>
 
@@ -65,7 +65,7 @@
                     <th class="py-2.5 px-3">Category</th>
                     <th class="py-2.5 px-3">Expense Title</th>
                     <th class="py-2.5 px-3">Mode & Ref</th>
-                    <th class="py-2.5 px-3 text-right">Amount (₹)</th>
+                    <th class="py-2.5 px-3 text-right">Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     <th class="py-2.5 px-3 text-right">Action</th>
                 </tr>
             </thead>
@@ -80,7 +80,7 @@
                         <td class="py-2.5 px-3 text-slate-500 text-[11px] font-mono uppercase">
                             {{ $exp->payment_method }} {{ $exp->reference_number ? '(' . $exp->reference_number . ')' : '' }}
                         </td>
-                        <td class="py-2.5 px-3 text-right font-mono font-bold text-rose-700">₹{{ number_format($exp->amount, 2) }}</td>
+                        <td class="py-2.5 px-3 text-right font-mono font-bold text-rose-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($exp->amount, 2) }}</td>
                         <td class="py-2.5 px-3 text-right">
                             <form method="POST" action="{{ route('expenses.destroy', $exp->id) }}" onsubmit="return confirm('Delete this expense entry?');">
                                 @csrf @method('DELETE')
@@ -123,7 +123,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1">Amount (₹) *</label>
+                        <label class="block font-medium text-slate-700 mb-1">Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="0.01" name="amount" required class="w-full px-2.5 py-1.5 border border-slate-300 rounded font-mono font-bold">
                     </div>
                     <div>

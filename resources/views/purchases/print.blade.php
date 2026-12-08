@@ -23,6 +23,16 @@
         <button onclick="window.print()" style="padding: 6px 12px; background: #0f172a; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Print Purchase Order</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+        $shopName = \App\Models\Setting::get('shop_name', config('branding.name'));
+        $shopAddress = \App\Models\Setting::get('shop_address', \App\Support\CountryProfile::fullAddress());
+        $shopPhone = \App\Models\Setting::get('shop_phone', \App\Support\CountryProfile::phone());
+        $shopEmail = \App\Models\Setting::get('shop_email', \App\Support\CountryProfile::brandEmail('billing'));
+        $shopTaxId = \App\Models\Setting::get('shop_gstin', \App\Support\CountryProfile::taxId());
+    @endphp
     <div class="header">
         <div>
             <div class="po-title">PURCHASE ORDER</div>
@@ -30,10 +40,12 @@
             <div><strong>Date:</strong> {{ $purchase->purchase_date->format('d M Y') }}</div>
         </div>
         <div style="text-align: right;">
-            <div style="font-size: 14px; font-weight: bold;">{{ \App\Models\Setting::get('shop_name', 'thrumble.furniture') }}</div>
-            <div>{{ \App\Models\Setting::get('shop_address') }}</div>
-            <div>{{ \App\Models\Setting::get('shop_phone') }} | {{ \App\Models\Setting::get('shop_email') }}</div>
-            <div><strong>GSTIN:</strong> {{ \App\Models\Setting::get('shop_gstin') }}</div>
+            <div style="font-size: 14px; font-weight: bold;">{{ $shopName }}</div>
+            <div>{{ $shopAddress }}</div>
+            <div>{{ $shopPhone }} | {{ $shopEmail }}</div>
+            @if($shopTaxId)
+                <div><strong>{{ $taxIdLabel }}:</strong> {{ $shopTaxId }}</div>
+            @endif
         </div>
     </div>
 
@@ -43,12 +55,12 @@
             {{ $purchase->supplier->name }}<br>
             Attn: {{ $purchase->supplier->contact_person ?? 'Manager' }}<br>
             Phone: {{ $purchase->supplier->mobile }}<br>
-            GSTIN: {{ $purchase->supplier->gstin ?? 'Unregistered' }}
+            {{ $taxIdLabel }}: {{ $purchase->supplier->gstin ?? 'Unregistered' }}
         </div>
         <div style="text-align: right;">
             <strong>Shipping / Inward Address:</strong><br>
-            {{ \App\Models\Setting::get('shop_name') }} Warehouse<br>
-            {{ \App\Models\Setting::get('shop_address') }}<br>
+            {{ $shopName }} Warehouse<br>
+            {{ $shopAddress }}<br>
             Expected Delivery: {{ $purchase->expected_delivery_date ? $purchase->expected_delivery_date->format('d M Y') : 'Immediate' }}
         </div>
     </div>
@@ -60,7 +72,7 @@
                 <th>Item Description / Furniture Model</th>
                 <th class="text-center" style="width: 60px;">Qty</th>
                 <th class="text-right" style="width: 90px;">Cost Price</th>
-                <th class="text-right" style="width: 60px;">GST %</th>
+                <th class="text-right" style="width: 60px;">{{ $taxLabel }} %</th>
                 <th class="text-right" style="width: 90px;">Tax Amount</th>
                 <th class="text-right" style="width: 100px;">Total</th>
             </tr>
@@ -71,10 +83,10 @@
                     <td>{{ $i + 1 }}</td>
                     <td><strong>{{ $item->product_name }}</strong></td>
                     <td class="text-center">{{ $item->quantity }}</td>
-                    <td class="text-right">₹{{ number_format($item->unit_price, 2) }}</td>
+                    <td class="text-right">{{ $currencySymbol }}{{ number_format($item->unit_price, 2) }}</td>
                     <td class="text-right">{{ $item->tax_rate }}%</td>
-                    <td class="text-right">₹{{ number_format($item->tax_amount, 2) }}</td>
-                    <td class="text-right"><strong>₹{{ number_format($item->total_price, 2) }}</strong></td>
+                    <td class="text-right">{{ $currencySymbol }}{{ number_format($item->tax_amount, 2) }}</td>
+                    <td class="text-right"><strong>{{ $currencySymbol }}{{ number_format($item->total_price, 2) }}</strong></td>
                 </tr>
             @endforeach
         </tbody>
@@ -83,39 +95,42 @@
     <table class="totals">
         <tr>
             <td>Subtotal:</td>
-            <td class="text-right">₹{{ number_format($purchase->subtotal, 2) }}</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($purchase->subtotal, 2) }}</td>
         </tr>
         <tr>
-            <td>GST Tax:</td>
-            <td class="text-right">₹{{ number_format($purchase->tax_amount, 2) }}</td>
+            <td>{{ $taxLabel }} Tax:</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($purchase->tax_amount, 2) }}</td>
         </tr>
         @if($purchase->shipping_charges > 0)
             <tr>
                 <td>Freight / Shipping:</td>
-                <td class="text-right">₹{{ number_format($purchase->shipping_charges, 2) }}</td>
+                <td class="text-right">{{ $currencySymbol }}{{ number_format($purchase->shipping_charges, 2) }}</td>
             </tr>
         @endif
         @if($purchase->discount_amount > 0)
             <tr>
                 <td>Discount:</td>
-                <td class="text-right">-₹{{ number_format($purchase->discount_amount, 2) }}</td>
+                <td class="text-right">-{{ $currencySymbol }}{{ number_format($purchase->discount_amount, 2) }}</td>
             </tr>
         @endif
         <tr class="grand">
             <td>Grand Total:</td>
-            <td class="text-right">₹{{ number_format($purchase->grand_total, 2) }}</td>
+            <td class="text-right">{{ $currencySymbol }}{{ number_format($purchase->grand_total, 2) }}</td>
         </tr>
     </table>
 
     <div style="margin-top: 40px; display: flex; justify-content: space-between; border-top: 1px dashed #cbd5e1; padding-top: 15px;">
         <div>
             <div>Authorized Signatory</div>
-            <div style="margin-top: 35px; border-top: 1px solid #64748b; width: 180px;">For {{ \App\Models\Setting::get('shop_name') }}</div>
+            <div style="margin-top: 35px; border-top: 1px solid #64748b; width: 180px;">For {{ $shopName }}</div>
         </div>
         <div style="text-align: right;">
             <div>Vendor Acceptance</div>
             <div style="margin-top: 35px; border-top: 1px solid #64748b; width: 180px; margin-left: auto;">Sign & Stamp</div>
         </div>
     </div>
+    @if(config('branding.powered_by'))
+        <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #94a3b8;">{{ config('branding.powered_by') }}</div>
+    @endif
 </body>
 </html>

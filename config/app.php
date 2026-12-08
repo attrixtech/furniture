@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.furniture'),
+    'name' => env('APP_NAME', 'Furniture Store Suite'),
 
     /*
     |--------------------------------------------------------------------------

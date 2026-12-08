@@ -1,4 +1,4 @@
-# Project: thrumble.furniture
+# Project: Furniture Store Suite
 
 Build a complete, lightweight Furniture Shop Management Software using Laravel, MySQL, Livewire and Tailwind CSS.
 

@@ -45,7 +45,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">GSTIN</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
                     <input type="text" name="gstin" value="{{ old('gstin', $supplier->gstin) }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono uppercase focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
@@ -74,9 +74,9 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Current Payable Balance (₹)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Current Payable Balance ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <div class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded text-xs font-mono font-bold text-slate-800">
-                        ₹{{ number_format($supplier->current_balance, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplier->current_balance, 2) }}
                     </div>
                 </div>
 

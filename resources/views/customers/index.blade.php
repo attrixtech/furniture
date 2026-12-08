@@ -25,13 +25,13 @@
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Total Outstanding Balance</div>
-            <div class="text-base font-bold text-rose-700 font-mono mt-0.5">₹{{ number_format($totalOutstanding, 2) }}</div>
+            <div class="text-base font-bold text-rose-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalOutstanding, 2) }}</div>
             <div class="text-[10px] text-rose-600">Pending customer receivables</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Quick Search Filter</div>
-            <div class="text-xs text-slate-600 mt-1">Search by Mobile, GSTIN or Customer Name</div>
+            <div class="text-xs text-slate-600 mt-1">Search by Mobile, {{ \App\Support\CountryProfile::taxIdLabel() }} or Customer Name</div>
         </div>
     </div>
 
@@ -56,8 +56,8 @@
             <div class="flex items-center gap-1.5">
                 <select name="balance_status" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-amber-500 outline-none">
                     <option value="">All Balances</option>
-                    <option value="due" {{ request('balance_status') == 'due' ? 'selected' : '' }}>Has Due Balance (> ₹0)</option>
-                    <option value="clear" {{ request('balance_status') == 'clear' ? 'selected' : '' }}>Clear Balance (₹0)</option>
+                    <option value="due" {{ request('balance_status') == 'due' ? 'selected' : '' }}>Has Due Balance (> {{ \App\Support\CountryProfile::currencySymbol() }}0)</option>
+                    <option value="clear" {{ request('balance_status') == 'clear' ? 'selected' : '' }}>Clear Balance ({{ \App\Support\CountryProfile::currencySymbol() }}0)</option>
                 </select>
                 <button type="submit" class="px-3 py-1.5 bg-slate-900 text-white rounded text-xs font-medium hover:bg-slate-800 transition">Filter</button>
             </div>
@@ -72,7 +72,7 @@
                     <tr class="border-b border-slate-200 bg-slate-50 font-semibold text-slate-600">
                         <th class="py-2.5 px-3">Customer Name & Contact</th>
                         <th class="py-2.5 px-3">Location</th>
-                        <th class="py-2.5 px-3">GSTIN</th>
+                        <th class="py-2.5 px-3">{{ \App\Support\CountryProfile::taxIdLabel() }}</th>
                         <th class="py-2.5 px-3 text-center">Type</th>
                         <th class="py-2.5 px-3 text-center">Orders & Bills</th>
                         <th class="py-2.5 px-3 text-right">Outstanding Balance</th>
@@ -112,9 +112,9 @@
                             </td>
                             <td class="py-2.5 px-3 text-right font-mono font-bold">
                                 @if($c->current_balance > 0)
-                                    <span class="text-rose-600">₹{{ number_format($c->current_balance, 2) }}</span>
+                                    <span class="text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($c->current_balance, 2) }}</span>
                                 @else
-                                    <span class="text-emerald-600">₹0.00 (Clear)</span>
+                                    <span class="text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}0.00 (Clear)</span>
                                 @endif
                             </td>
                             <td class="py-2.5 px-3 text-right space-x-1">

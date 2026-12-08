@@ -107,12 +107,12 @@
                                 <div><span class="font-medium text-slate-700">Color/Fin:</span> {{ $product->colour ?? '-' }} / {{ $product->finish ?? '-' }}</div>
                             </td>
                             <td class="py-2.5 px-3 text-right text-slate-600 font-mono">
-                                ₹{{ number_format($product->purchase_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->purchase_price, 2) }}
                             </td>
                             <td class="py-2.5 px-3 text-right font-bold text-slate-900 font-mono">
-                                ₹{{ number_format($product->selling_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->selling_price, 2) }}
                                 @if($product->mrp > $product->selling_price)
-                                    <div class="text-[10px] text-slate-400 line-through">MRP: ₹{{ number_format($product->mrp) }}</div>
+                                    <div class="text-[10px] text-slate-400 line-through">MRP: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->mrp) }}</div>
                                 @endif
                             </td>
                             <td class="py-2.5 px-3 text-center">

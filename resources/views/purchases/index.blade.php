@@ -76,9 +76,9 @@
                                 {{ $po->supplier->name }}
                             </td>
                             <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">{{ $po->purchase_date->format('d M Y') }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($po->grand_total, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">₹{{ number_format($po->paid_amount, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $po->due_amount > 0 ? 'text-amber-700' : 'text-slate-400' }}">₹{{ number_format($po->due_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->grand_total, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->paid_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold {{ $po->due_amount > 0 ? 'text-amber-700' : 'text-slate-400' }}">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->due_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-center">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase
                                     {{ $po->status === 'received' ? 'bg-emerald-100 text-emerald-800' : ($po->status === 'cancelled' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800') }}">

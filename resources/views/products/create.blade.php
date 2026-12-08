@@ -64,7 +64,7 @@
 
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Brand / Maker</label>
-                    <input type="text" name="brand" value="{{ old('brand', 'thrumble.furniture') }}" 
+                    <input type="text" name="brand" value="{{ old('brand', config('branding.name')) }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 
@@ -89,19 +89,19 @@
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Purchase Price (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Purchase Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="purchase_price" id="purchase_price" value="{{ old('purchase_price', 0) }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Selling Price (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="selling_price" id="selling_price" value="{{ old('selling_price', 0) }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold text-slate-900 focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">MRP (₹)</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">MRP ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="mrp" id="mrp" value="{{ old('mrp', 0) }}" 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>
@@ -234,12 +234,12 @@
                                    class="w-full px-2.5 py-1 border border-slate-300 rounded text-xs font-mono bg-white">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-medium text-slate-700 mb-0.5">Cost (₹) *</label>
+                            <label class="block text-[11px] font-medium text-slate-700 mb-0.5">Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                             <input type="number" step="0.01" :name="'variations['+index+'][purchase_price]'" x-model="v.purchase_price" required
                                    class="w-full px-2.5 py-1 border border-slate-300 rounded text-xs font-mono bg-white">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-medium text-slate-700 mb-0.5">Selling Price (₹) *</label>
+                            <label class="block text-[11px] font-medium text-slate-700 mb-0.5">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                             <input type="number" step="0.01" :name="'variations['+index+'][selling_price]'" x-model="v.selling_price" required
                                    class="w-full px-2.5 py-1 border border-slate-300 rounded text-xs font-mono font-bold bg-white">
                         </div>

@@ -12,7 +12,7 @@
                 ||||| | |||| ||| |||| | ||||| ||||
             </div>
             <div class="font-mono text-xs text-slate-700 mt-1 font-bold">{{ $product->barcode ?: $product->sku }}</div>
-            <div class="text-[11px] text-slate-500 mt-1">Price: ₹{{ number_format($product->selling_price, 2) }} (Incl. Taxes)</div>
+            <div class="text-[11px] text-slate-500 mt-1">Price: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($product->selling_price, 2) }} (Incl. Taxes)</div>
         </div>
 
         <div class="flex justify-center gap-2 no-print">

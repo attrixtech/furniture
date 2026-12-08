@@ -165,6 +165,7 @@ class SupplierController extends Controller
             ]);
         });
 
-        return back()->with('success', 'Supplier payment of ₹' . number_format($validated['amount'], 2) . ' recorded successfully.');
+        $currency = \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol());
+        return back()->with('success', 'Supplier payment of ' . $currency . number_format($validated['amount'], 2) . ' recorded successfully.');
     }
 }

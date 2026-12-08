@@ -32,20 +32,20 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Purchases</div>
-            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">₹{{ number_format($totalPurchases, 2) }}</div>
+            <div class="text-base font-bold text-slate-900 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPurchases, 2) }}</div>
             <div class="text-[10px] text-slate-400">{{ $customer->sales->count() }} bills generated</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Paid to Date</div>
-            <div class="text-base font-bold text-emerald-700 font-mono mt-0.5">₹{{ number_format($totalPaid, 2) }}</div>
+            <div class="text-base font-bold text-emerald-700 font-mono mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaid, 2) }}</div>
             <div class="text-[10px] text-emerald-600">Verified received amount</div>
         </div>
 
         <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
             <div class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Outstanding Balance</div>
             <div class="text-base font-bold {{ $customer->current_balance > 0 ? 'text-rose-700' : 'text-emerald-700' }} font-mono mt-0.5">
-                ₹{{ number_format($customer->current_balance, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->current_balance, 2) }}
             </div>
             <div class="text-[10px] text-slate-400">Current receivable</div>
         </div>
@@ -82,10 +82,10 @@
                                 <a href="{{ route('sales.show', $sale->id) }}" class="hover:text-amber-600">{{ $sale->invoice_number }}</a>
                             </td>
                             <td class="py-2.5 px-3 text-slate-500">{{ $sale->sale_date->format('d M Y') }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">₹{{ number_format($sale->grand_total, 2) }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">₹{{ number_format($sale->paid_amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->grand_total, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->paid_amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-right font-mono font-bold {{ $sale->due_amount > 0 ? 'text-rose-600' : 'text-slate-400' }}">
-                                ₹{{ number_format($sale->due_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->due_amount, 2) }}
                             </td>
                             <td class="py-2.5 px-3 text-center">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase
@@ -131,7 +131,7 @@
                             <td class="py-2.5 px-3 text-slate-500">{{ $pay->payment_date->format('d M Y') }}</td>
                             <td class="py-2.5 px-3 font-mono uppercase text-[11px] text-slate-700">{{ $pay->payment_method }}</td>
                             <td class="py-2.5 px-3 text-slate-600 font-mono text-[11px]">{{ $pay->transaction_reference ?? '-' }}</td>
-                            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">₹{{ number_format($pay->amount, 2) }}</td>
+                            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pay->amount, 2) }}</td>
                             <td class="py-2.5 px-3 text-slate-500 text-[11px]">{{ $pay->notes ?? '-' }}</td>
                         </tr>
                     @empty
@@ -157,12 +157,12 @@
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">Current Due Balance</label>
                     <div class="px-3 py-1.5 bg-rose-50 border border-rose-200 text-rose-800 rounded font-bold font-mono text-sm">
-                        ₹{{ number_format($customer->current_balance, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->current_balance, 2) }}
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount Received (₹) *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Amount Received ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="amount" min="1" max="{{ $customer->current_balance }}" value="{{ $customer->current_balance }}" required 
                            class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs font-mono font-bold focus:ring-1 focus:ring-amber-500 outline-none">
                 </div>

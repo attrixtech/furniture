@@ -5,7 +5,7 @@
     <div class="flex items-center justify-between bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
         <div>
             <h1 class="text-sm font-bold text-slate-800">18. Business Settings & Audit Logs</h1>
-            <p class="text-xs text-slate-500">Configure showroom details, GSTIN, invoice prefix, default tax & receipt format</p>
+            <p class="text-xs text-slate-500">Configure showroom details, {{ \App\Support\CountryProfile::taxIdLabel() }}, invoice prefix, default tax & receipt format</p>
         </div>
         <a href="{{ route('settings.profile') }}" class="px-3 py-1.5 border border-slate-300 rounded text-xs font-medium text-slate-700 hover:bg-slate-50">
             My Profile & Security
@@ -50,7 +50,7 @@
                     <input type="email" name="shop_email" value="{{ $settings['shop_email'] }}" required class="w-full px-3 py-1.5 border border-slate-300 rounded">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">GSTIN</label>
+                    <label class="block font-medium text-slate-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
                     <input type="text" name="shop_gstin" value="{{ $settings['shop_gstin'] }}" class="w-full px-3 py-1.5 border border-slate-300 rounded font-mono uppercase">
                 </div>
                 <div>
@@ -58,11 +58,11 @@
                     <input type="text" name="invoice_prefix" value="{{ $settings['invoice_prefix'] }}" required class="w-full px-3 py-1.5 border border-slate-300 rounded font-mono">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Default GST Rate (%) *</label>
+                    <label class="block font-medium text-slate-700 mb-1">Default {{ \App\Support\CountryProfile::taxLabel() }} Rate (%) *</label>
                     <input type="number" step="0.1" name="default_gst_rate" value="{{ $settings['default_gst_rate'] }}" required class="w-full px-3 py-1.5 border border-slate-300 rounded font-mono">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-700 mb-1">Default Delivery Charge (₹) *</label>
+                    <label class="block font-medium text-slate-700 mb-1">Default Delivery Charge ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="default_delivery_charge" value="{{ $settings['default_delivery_charge'] }}" required class="w-full px-3 py-1.5 border border-slate-300 rounded font-mono">
                 </div>
                 <div>
